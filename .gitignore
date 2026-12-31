@@ -4,6 +4,17 @@
 *.pem
 *.key
 
+# Private study records and scratch exports. The tracked mock fixtures are synthetic.
+live/
+*.sqlite3
+*.sqlite3-*
+*.jsonl
+*.ods
+*.xlsx
+*.log
+*.private.json
+*.private.jsonl.gz
+
 # Python environments and generated caches
 .venv/
 venv/
