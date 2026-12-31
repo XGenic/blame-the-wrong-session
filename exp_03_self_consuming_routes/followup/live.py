@@ -81,7 +81,7 @@ def execute(path, revision, cap_nano, post, *, resume=False, progress=None):
 def launch(*, live, cap_nano, resume):
     if not live or not 0 < cap_nano <= 100_000_000_000:
         raise ValueError('collection requires --live and a positive --max-paid-usd no higher than $100')
-    revision = archive.PRIOR + '+' + frozen_revision()
+    revision = archive.AMENDMENT_1 + '+' + frozen_revision()
     if not resume:
         raise ValueError('use --resume with the original study ledger')
     client = providers.Direct.from_env(ENV)

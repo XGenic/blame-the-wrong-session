@@ -27,6 +27,13 @@ PRIOR = ('8c80986fac139707f6fcff3668fbe1fcd177d835:'
 _PRIOR_COUNT = 12
 _PRIOR_DIGEST = 'e3423875201e8a15663affed01d5f8dd2e4fc3ba439420e4390fd29c2261aa66'
 
+# Amendment 2 re-parses the existing free report. Rows 13–34 still belong
+# to amendment 1 and must pass ordinary request-by-request replay.
+AMENDMENT_1 = (PRIOR + '+70ae07c9fe2dd5e61f8632d96c84d7f160190fd8:'
+               'f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375')
+_A1_COUNT = 34
+_A1_DIGEST = '58b8be1688c52b11f4d688df14f134a44da057c3b05d35461313bd0b87c89fc2'
+
 # Disjoint serial compatibility prefix, then one range per job (including
 # decisions on prefixes up to six calls long). No dependency on completion time.
 _STRIDE = MAX_CALLS + 1
@@ -61,8 +68,13 @@ class Header:
         return self.live and self.revision.startswith(PRIOR + '+')
 
     def identity(self, seq=None):
-        prior = seq is not None and seq <= _PRIOR_COUNT and self.amended
-        return NS, self.policy, self.cap_nano, PRIOR if prior else self.revision
+        revision = self.revision
+        if seq is not None and self.amended:
+            if seq <= _PRIOR_COUNT:
+                revision = PRIOR
+            elif seq <= _A1_COUNT and revision.startswith(AMENDMENT_1 + '+'):
+                revision = AMENDMENT_1
+        return NS, self.policy, self.cap_nano, revision
 
 
 _FIELDS = ('seq', 'key', 'request', 'reserve', 'exposure', 'client_id', 'started_ns', 'status',
@@ -135,25 +147,32 @@ def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revis
             _create(db, header)
         db.execute('PRAGMA synchronous=FULL' if header.live else 'PRAGMA synchronous=NORMAL')
         current = _header(db)
-        transition = (resume and header.amended and current.revision == PRIOR
-                      and current.requests == _PRIOR_COUNT and current.cap_nano == cap_nano)
-        if not transition and current.identity() != header.identity():
-            raise ValueError('policy, revision or spending cap mismatch')
+        transition = current.identity() != header.identity()
+        if transition:
+            stops = {PRIOR: (_PRIOR_COUNT, _PRIOR_DIGEST), AMENDMENT_1: (_A1_COUNT, _A1_DIGEST)}
+            if (not resume or not header.amended or current.cap_nano != cap_nano
+                    or current.revision not in stops or revision.rpartition('+')[0] != current.revision):
+                raise ValueError('policy, revision or spending cap mismatch')
+            count, expected = stops[current.revision]
+            digest = sha256()
         if resume:
             # Verify the entire sparse prefix before allowing any more reservations.
             n = spent = 0
             for row in _rows(db):
                 _check(current, row)
+                if transition:
+                    digest.update(bytes.fromhex(row[-1]))
                 n += 1
                 spent += row[-2]
             if (n, spent) != (current.requests, current.spent):
                 raise ValueError('ledger accounting mismatch')
         if transition:
+            if current.requests != count or digest.hexdigest() != expected:
+                raise ValueError('not the reconciled compatibility stop')
             current = Header(policy, cap_nano, revision, current.requests, current.spent)
         ledger = _Archive(current, db=db)
         if transition:
-            # Only advance the header after the original receipts have been
-            # matched to the stopped archive and individually repriced.
+            # Update only the revision; no paid row or spending counter changes.
             with db:
                 db.execute('UPDATE study SET revision=?', (revision,))
         yield ledger

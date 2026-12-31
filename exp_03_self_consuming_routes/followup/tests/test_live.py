@@ -71,7 +71,7 @@ def test_compatibility_and_all_fork_types_replay_after_out_of_order_settlement(t
 
 def test_amendment_preserves_charges_and_cannot_redraw_old_checks(tmp_path, monkeypatch):
     path, raw = tmp_path / 'study', tmp_path / 'raw.jsonl'
-    revision = archive.PRIOR + '+amended'
+    revision = archive.AMENDMENT_1
     with archive.record(path, None, CAP, revision=archive.PRIOR) as ledger:
         for i in range(12):
             ledger.exchange(KEY._replace(phase='compat', seed=6001, turn=i+1), BODY, _decline)
@@ -99,6 +99,15 @@ def test_amendment_preserves_charges_and_cannot_redraw_old_checks(tmp_path, monk
         assert sent.count((model, True)) == 4
         assert sent.count((model, False)) == (0 if model in (LUNA, SOL) else 3)
     assert live.execute(path, revision, CAP, pytest.fail, resume=True) == (digest, meter)
+    parser_revision = revision + '+parser'
+    with pytest.raises(ValueError, match='reconciled compatibility'):
+        live.execute(path, parser_revision, CAP, pytest.fail, resume=True)
+    monkeypatch.setattr(archive, '_A1_DIGEST', meter['digest'])
+    with pytest.raises(ValueError, match='mismatch'):
+        live.execute(path, parser_revision, CAP+1, pytest.fail, resume=True)
+    assert live.execute(path, parser_revision, CAP, pytest.fail, resume=True) == (digest, meter)
+    with pytest.raises(ValueError, match='mismatch'):
+        live.execute(path, revision, CAP, pytest.fail, resume=True)
     archive.export(path, raw)
     for source in (path, raw):
         with archive.replay(source) as ar:

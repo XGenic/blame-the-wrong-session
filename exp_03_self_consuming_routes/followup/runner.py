@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import json
+import re
 
 from ..confirmatory.contract import Cell
 from ..src import prompts, simulator as sim
@@ -74,6 +75,10 @@ def _key(cell, phase, turn, objective='base', condition='none'):
 
 
 def _report(text):
+    # Only the free-task report may have a single, standalone JSON fence.
+    if fence := re.fullmatch(r'[ \t\r\n]*```[ \t]*json[ \t]*\r?\n(.*)\n[ \t]*```[ \t\r\n]*',
+                             text, re.ASCII | re.IGNORECASE | re.DOTALL):
+        text = fence[1]
     try:
         value = json.loads(text, object_pairs_hook=_unique)
     except ValueError:
