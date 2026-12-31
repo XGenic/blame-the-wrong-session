@@ -1,8 +1,14 @@
 # Study 03 · Final experiment — Which removal caused the failure?
 
-**Frozen v0.2 · 2026-12-31 UTC · `routes03-bs1` · Internally prespecified, not publicly registered.** This is a new test, not an amendment to [the cross-provider follow-up](FOLLOWUP_PROTOCOL.md). That study did **not** confirm its primary prediction. Its [results](postcollection/followup/RESULTS.md) motivated these predictions; none of its observations count here.
+**Frozen v0.2 · Amendment 1 during collection · 2026-12-31 UTC · `routes03-bs1` · Internally prespecified, not publicly registered.** This is a new test, not an amendment to [the cross-provider follow-up](FOLLOWUP_PROTOCOL.md). That study did **not** confirm its primary prediction. Its [results](postcollection/followup/RESULTS.md) motivated these predictions; none of its observations count here.
 
 Ordered roster SHA-256: `1f50f986b3b34ecf32923292dc015519f2a19a65725fb2a7e2d4ade5d4e6474f`
+
+### Amendment 1 — HTTP 200 with no retained body
+
+**Adopted after 2,900 attempts, before resumption, not part of the original freeze.** At `52d0d58ffc` the client recorded a 200 status and request ID but no usable body for slot 2897 (Luna, NET 7014, W/S). No cause of the loss is inferred. Collection stopped with 2,899 settled attempts ($5.409868400, including a $0.049202500 response-less 504 at slot 1485) and one $0.002820375 hold. Preserve the stop snapshot. Debit that reservation in full without inferring actual billing, usage or action. Treat the decision as a technical failure, not a decline. Both losses were withheld diagnostics; neither enters K.
+
+Apply the same conservative debit and missingness rule to any further non-compatibility HTTP 200 without a retained body, across all settings. Keep all status and request evidence. Nonempty malformed responses, missing or inconsistent billing on a retained response, and other unresolved holds still stop collection. No redraws. Resume only the 298 unsent requests in the original ledger under the same cumulative $25 ceiling. The revision records both commits. No changes to prompts, roster, scoring, gates or predictions.
 
 ## Question and predictions
 
@@ -180,7 +186,7 @@ Per setting: 48 × (2 prefix + 6 F + 3 W) = 528 study attempts at most. One excl
 
 ### Operator boundary
 
-From the repository root, `python3 -m exp_03_self_consuming_routes.balanced_source preflight` checks key availability in the study `.env` using the [previous aliases](FOLLOWUP_PROTOCOL.md#freeze-assessment-and-launch-boundary), validates the full synthetic roster and prices reservations. It sends **zero requests**. `manifest --roster <new-file>` exports the maximum schedule. Collection requires the committed protocol and code, the matching ordered roster digest, `collect --live --max-paid-usd 25` and separate authorization. On interruption add `--resume` only at the same revision and limit.
+From the repository root, `python3 -m exp_03_self_consuming_routes.balanced_source preflight` checks key availability in the study `.env` using the [previous aliases](FOLLOWUP_PROTOCOL.md#freeze-assessment-and-launch-boundary), validates the full synthetic roster and prices reservations. It sends **zero requests**. `manifest --roster <new-file>` exports the maximum schedule. The authorized amended command is `collect --resume --live --max-paid-usd 25`. Require the committed protocol and code, the same ordered roster digest and the exact recorded stop for the one revision transition. Subsequent resumptions require the same amended revision and limit.
 
 Use standard direct endpoints and retain signed reasoning and tool updates as in the follow-up. [Gemini cache writes](https://aistudio.google.com/docs/caching?generate-content=true) are off for Helium; Flash-Lite uses automatic implicit caching without paid writes. No explicit cache, background job, fallback model or paid server tool. Reservations cover request bytes, framing, prior hidden turns and the full output cap at the highest enabled rates. Gross spend counts pre-credit metered charges plus full reservations for response-less transient attempts. An ambiguous receipt retains its hold and stops collection; three consecutive response-less transients on one setting in a launch pause admissions.
 

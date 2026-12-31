@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from hashlib import sha256
 import json
 import sqlite3
 from threading import Event
@@ -212,6 +213,48 @@ def test_pause_counts_only_fresh_consecutive_failures_per_setting_and_launch(tmp
         assert ar.finish() == summary
         ar.exchange(keys[8], body, _post)
         assert ar.finish()['requests'] == 10
+
+
+def test_only_exact_stop_can_convert_one_held_200_without_redrawing(tmp_path, keys, body, monkeypatch):
+    path, raw = tmp_path / 'study', tmp_path / 'raw.jsonl'
+    amended = archive.ORIGINAL + '+next'
+    with archive.record(path, None, CAP, revision=archive.ORIGINAL) as ar:
+        first = ar.exchange(keys[0], body, _post)
+        with pytest.raises(RuntimeError, match='held'):
+            ar.exchange(keys[1], body, lambda *_: (200, 'request', None))
+    with closing(sqlite3.connect(path)) as db:
+        stop = db.execute('SELECT requests,spent,held,digest FROM study').fetchone()
+        row = db.execute('SELECT * FROM calls WHERE charge IS NULL').fetchone()
+    monkeypatch.setattr(archive, '_STOP', stop)
+    with pytest.raises(ValueError, match='held attempt'), archive.record(
+            path, None, CAP, resume=True, revision=amended):
+        pytest.fail('unrecognized missing reply')
+    evidence = encode([row[0], row[1].decode(), row[2].decode(), *row[3:10]])
+    monkeypatch.setattr(archive, '_HOLD', sha256(evidence).hexdigest())
+    with pytest.raises(ValueError, match='spending cap'), archive.record(
+            path, None, CAP + 1, resume=True, revision=amended):
+        pytest.fail('changed cap')
+    with archive.record(path, None, CAP, resume=True, revision=amended) as ar:
+        assert ar.exchange(keys[0], body, _forbidden) == first
+        assert ar.exchange(keys[1], body, _forbidden) == TechnicalFailure(200)
+        for k, lost in zip(keys[2:4], (None, b''), strict=True):
+            assert ar.exchange(k, body, lambda *_: (200, None, lost)) == TechnicalFailure(200)
+        summary = ar.finish()
+        assert summary['conservative_nano'] == 3 * stop[2]
+        assert summary['metered_nano'] == stop[1] and summary['held_nano'] == 0
+    archive.export(path, raw)
+    for source in (raw, path):
+        with archive.replay(source) as ar:
+            assert ar.exchange(keys[0], body, None) == first
+            for k in keys[1:4]:
+                assert ar.exchange(k, body, None) == TechnicalFailure(200)
+            assert ar.finish() == summary
+    with archive.record(path, None, CAP, resume=True, revision=amended) as ar:
+        with pytest.raises(ValueError):
+            ar.exchange(keys[4], body, lambda *_: (200, 'unpriced', b'{}'))
+    with pytest.raises(RuntimeError, match='reservation'), archive.record(
+            path, None, CAP, resume=True, revision=amended):
+        pytest.fail('a malformed, nonempty reply cannot be cleared')
 
 
 def test_inflight_peers_drain_after_abort(tmp_path, keys, body):

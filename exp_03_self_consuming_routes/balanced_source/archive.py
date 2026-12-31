@@ -23,6 +23,13 @@ from .contract import FLASH, GEMINI, NS, RATES, Cell, Key
 
 _TRANSIENT = (408, 500, 502, 503, 504, 529, None)
 
+# Amendment 1: bind the original settlement chain and the single unpriced
+# attempt separately. No prior receipt is edited or charged a second time.
+ORIGINAL = ('52d0d58ffcba64dfee3c3b6809ae3af1fff88efe:'
+            '1f50f986b3b34ecf32923292dc015519f2a19a65725fb2a7e2d4ade5d4e6474f')
+_STOP = (2899, 5409868400, 2820375, '2974360b83edadc0f92a846f75bd9cb8aa199541abf8a524d9943b47d9d2cd79')
+_HOLD = 'd606990d3af7aaee93ac6d1e8d9a1f0bd88ec7768fc90d8447fc290693132b39'
+
 
 @cache
 def _slots():
@@ -42,6 +49,10 @@ class _Header:
     @property
     def live(self):
         return self.policy is None
+
+    @property
+    def amended(self):
+        return self.live and self.revision.startswith(ORIGINAL + '+')
 
     @property
     def identity(self):
@@ -78,7 +89,10 @@ class _Row(NamedTuple):
 
 def _digest(header, row):
     # Frame the three byte strings separately, distinguishing a missing reply from empty bytes.
-    meta = [header.identity, row.seq, *row[3:10], *row[11:14], len(row.key), len(row.request),
+    identity = header.identity
+    if header.amended and row.settled <= _STOP[0]:
+        identity = (*identity[:-1], ORIGINAL)
+    meta = [identity, row.seq, *row[3:10], *row[11:14], len(row.key), len(row.request),
             None if row.response is None else len(row.response)]
     h = sha256(encode(meta))
     h.update(row.key)
@@ -137,9 +151,30 @@ def _database(path, writable=False):
         yield db
 
 
+def _resolve_stop(db, header):
+    """Only the recorded one-hold stop can transition. Caller replays before commit."""
+    state, = db.execute('SELECT * FROM study')
+    if state[2] != ORIGINAL:
+        return
+    if state != (None, header.cap_nano, ORIGINAL, *_STOP):
+        raise ValueError('not the approved stop or spending cap')
+    row, = (_Row(*r) for r in db.execute('SELECT * FROM calls WHERE charge IS NULL'))
+    evidence = encode([row.seq, row.key.decode(), row.request.decode(), *row[3:10]])
+    if (sha256(evidence).hexdigest() != _HOLD or row.status != 200 or row.reserve != _STOP[2]
+            or any(v is not None for v in row[10:])):
+        raise ValueError('unrecognized held attempt')
+    charged = row._replace(charge=row.reserve, settled=_STOP[0] + 1)
+    digest = _digest(header, charged)
+    db.execute('UPDATE calls SET charge=reserve,settled=?,digest=? WHERE seq=?', (charged.settled, digest, row.seq))
+    db.execute('UPDATE study SET revision=?,requests=requests+1,spent=spent+held,held=0,digest=?',
+               (header.revision, _chain(_STOP[3], digest)))
+
+
 @contextmanager
 def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revision=None):
     header = _Header(policy, cap_nano, revision)
+    if header.amended and not resume:
+        raise ValueError('amendment requires the original ledger and --resume')
     if not resume:
         path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         path.touch(mode=0o600, exist_ok=False)
@@ -162,14 +197,16 @@ def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revis
                 with db:
                     db.execute("INSERT INTO study VALUES (?,?,?,0,0,0,'')", (policy, cap_nano, revision))
             db.execute('PRAGMA synchronous=FULL' if header.live else 'PRAGMA synchronous=NORMAL')
-            current = _header(db)
-            if current.identity != header.identity:
-                raise ValueError('policy, revision or spending cap mismatch')
-            ledger = _Archive(current, db=db)
-            if resume:
-                # A sparse resume may send an earlier slot first. Verify and reprice even
-                # the last stored receipt before allowing a single new reservation.
-                ledger._ids = _consume(_Archive(current, rows=_rows(db)))
+            with db:
+                if header.amended:
+                    _resolve_stop(db, header)
+                current = _header(db)
+                if current.identity != header.identity:
+                    raise ValueError('policy, revision or spending cap mismatch')
+                ledger = _Archive(current, db=db)
+                if resume:
+                    # Reprice every receipt before committing a transition or sending new work.
+                    ledger._ids = _consume(_Archive(current, rows=_rows(db)))
             yield ledger
 
 
@@ -214,14 +251,19 @@ def _reserve(live, model, body, wire):
     return (len(wire) + 4096) * price_in + OUTPUT_CAP * price_out
 
 
-def _transient(key, row):
-    return (key.phase != 'compat' and row.status in _TRANSIENT and row.response is None
+def _transient(header, key, row):
+    if not header.live or key.phase == 'compat':
+        return False
+    if header.amended and row.status == 200:
+        return row.response in (None, b'')
+    return (row.status in _TRANSIENT and row.response is None
             and (row.status is not None or row.request_id is None))
 
 
-def _price(live, key, body, row):
+def _price(header, key, body, row):
     model = key.cell.model
-    if live and _transient(key, row):
+    live = header.live
+    if _transient(header, key, row):
         return TechnicalFailure(row.status), None, row.reserve, None
     if row.status != 200 or row.response is None:
         raise RuntimeError(f'{model} HTTP {row.status} at slot {row.seq}; reservation held, no retry')
@@ -300,7 +342,7 @@ class _Archive:
         row = row._replace(status=status, request_id=rid, latency_ns=latency, response=raw)
         # Commit evidence before decoding or pricing. Only a response-less transient can
         # be settled outright, in the same transaction that saves its HTTP metadata.
-        if not _transient(key, row):
+        if row.response is not None or not _transient(self._header, key, row):
             with self._db:
                 self._db.execute('UPDATE calls SET status=?,request_id=?,latency_ns=?,response=? WHERE seq=?',
                                  (status, rid, latency, raw, row.seq))
@@ -366,7 +408,7 @@ class _Archive:
                 type(row.latency_ns) is not int or row.latency_ns < 0 or type(row.started_ns) is not int or
                 (live and (not row.client_id or row.started_ns <= 0))):
             raise ValueError('invalid admission or timing evidence')
-        response, usage, charge, receipt = _price(live, key, body, row)
+        response, usage, charge, receipt = _price(self._header, key, body, row)
         if receipt is not None and (fresh or self._db is None):
             if receipt in self._ids:
                 raise ValueError('duplicate response identity')

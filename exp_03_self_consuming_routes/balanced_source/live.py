@@ -31,7 +31,9 @@ def frozen_revision():
         git('diff', '--quiet', head, '--', *paths)
     except subprocess.CalledProcessError:
         raise ValueError('commit the balanced-source freeze and implementation before collection') from None
-    return head + ':' + manifest['roster_sha256']
+    if manifest['roster_sha256'] != archive.ORIGINAL.split(':')[1]:
+        raise ValueError('amendment cannot change the original roster')
+    return archive.ORIGINAL + '+' + head + ':' + manifest['roster_sha256']
 
 
 def preflight():
@@ -103,6 +105,8 @@ def launch(*, live, cap_nano, resume):
     if not live or not 0 < cap_nano <= MAX_NANO:
         raise ValueError('collection requires --live and a positive cumulative --max-paid-usd at most 25')
     revision = frozen_revision()
+    if not resume:
+        raise ValueError('the original study has started; use --resume')
     raw = LEDGER.with_name('raw.jsonl')
     if raw.exists():
         raise FileExistsError(f'{raw} already exists; use replay, not another collection')
