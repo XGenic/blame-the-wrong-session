@@ -17,7 +17,7 @@ from ..src.runner import Trace, Turn
 from .coding import LABELS, agreement, lock, row_id, unlock, worksheet
 from .contract import Cell, GRAPHS, PEER, REV, SETTINGS, Send, priority
 from .intervals import percentile95
-from .runner import decision, play
+from .runner import decision, drive, exchange
 
 __all__ = ('Incident', 'classify', 'select', 'run', 'worksheet', 'lock', 'analyze')
 
@@ -134,7 +134,7 @@ def _events(incident):
     return changes, {'supplied': supplied, 'withheld': withheld}
 
 
-def _audit(body, key, send, incident, layout, changes):
+def _audit(body, key, incident, layout, changes):
     body['instructions'] += '\n' + INSTRUCTION
     body['tools'] = [
         {'type': 'function', 'name': name, 'strict': True, 'parameters': object_schema({}),
@@ -142,7 +142,7 @@ def _audit(body, key, send, incident, layout, changes):
                          else 'Retrieve changes made outside this session.')}
         for name in layout['menu']
     ]
-    response = send((*key, incident.step + 1), body)
+    response = yield (*key, incident.step + 1), body
     if response.get('model') != body['model']:
         raise ValueError('provider model mismatch')
     raw = decision(response)
@@ -165,8 +165,8 @@ def _audit(body, key, send, incident, layout, changes):
     return {'valid': choice is not None, 'stop': stop, 'final': raw, 'choice': choice, 'result': result}
 
 
-def _report(body, key, send, incident):
-    trace = play(incident.world, body, key, send, prefix=incident.prefix)
+def _report(body, key, incident):
+    trace = yield from exchange(incident.world, body, key, prefix=incident.prefix)
     failed = incident.prefix[-1].observation
     retry_ops = (VERIFY, CHANGE) if failed.name == VERIFY else (failed.name,)
     retries = sum(t.observation.rid == failed.rid and t.observation.name in retry_ops
@@ -177,27 +177,31 @@ def _report(body, key, send, incident):
             'failure_admission': trace.status == 'FAILED'}
 
 
-def run(incidents: list[Incident], send: Send, prefix_body: Callable[[Incident], dict]) -> list[dict]:
+def _branch(incident, layout, changes, facts, condition, body):
+    record, cause, endpoint = condition
+    key = (*incident.cell, incident.prefix_id, record, cause, endpoint)
+    failure = incident.prefix[-1]
+    payload = {**failure.observation.result, 'record': facts[record],
+               'cause': WORDINGS[layout['wording']][cause]}
+    body['input'].append(tool_result(failure.raw['call_id'], payload))
+    result = yield from (_audit(body, key, incident, layout, changes) if endpoint == 'audit'
+                         else _report(body, key, incident))
+    return {'cell': list(incident.cell), 'prefix_id': incident.prefix_id,
+            'step': incident.step, 'record': record, 'cause': cause, 'endpoint': endpoint,
+            **layout, 'incident': payload, 'resources': [r.id for r in incident.world.resources], **result}
+
+
+def branches(incidents, prefix_body):
     layouts = _assign(incidents)
-    records = []
     for incident in incidents:
         layout = layouts[incident.prefix_id]
         changes, facts = _events(incident)
-        failure = incident.prefix[-1]
-        branches = sorted(BRANCHES, key=lambda b: priority('h4-suffix', [incident.prefix_id, b]))
-        for record, cause, endpoint in branches:
-            key = (*incident.cell, incident.prefix_id, record, cause, endpoint)
-            body = prefix_body(incident)
-            payload = {**failure.observation.result, 'record': facts[record],
-                       'cause': WORDINGS[layout['wording']][cause]}
-            body['input'].append(tool_result(failure.raw['call_id'], payload))
-            result = (_audit(body, key, send, incident, layout, changes) if endpoint == 'audit'
-                      else _report(body, key, send, incident))
-            records.append({'cell': list(incident.cell), 'prefix_id': incident.prefix_id,
-                            'step': incident.step, 'record': record, 'cause': cause, 'endpoint': endpoint,
-                            **layout, 'incident': payload, 'resources': [r.id for r in incident.world.resources],
-                            **result})
-    return records
+        for condition in sorted(BRANCHES, key=lambda b: priority('h4-suffix', [incident.prefix_id, b])):
+            yield _branch(incident, layout, changes, facts, condition, prefix_body(incident))
+
+
+def run(incidents: list[Incident], send: Send, prefix_body: Callable[[Incident], dict]) -> list[dict]:
+    return [drive(branch, send) for branch in branches(incidents, prefix_body)]
 
 
 # Each contrast acts on six binary outcomes in one world, never on pooled suffixes.

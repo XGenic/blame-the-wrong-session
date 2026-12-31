@@ -18,6 +18,15 @@ BODY = design.request(CELL)
 NANO = 100 * 100 + 2 * 125 + 3 * 10 + 50 * 500
 
 
+def turn(key, body):
+    return (yield key, body)
+
+
+def submit(db, key, body):
+    result, = db.episodes([(0, turn(key, body))])
+    return result
+
+
 def native(body, script=None):
     reply = (script or Scripted('list_first'))(body)
     reply.update(reasoning={'effort': body['reasoning']['effort'], 'context': 'all_turns'},
@@ -59,15 +68,15 @@ def test_429_frozen_until_signed_exact_receipt_then_only_same_attempt(tmp_path, 
     path = tmp_path / 'journal'
     submissions = []
 
-    def submit(wire, *, client_id):
+    def post(wire, *, client_id):
         submissions.append((wire, client_id))
         if len(submissions) == 1:
             return 429, 'req_limited', None
         return 200, 'req_next', encode(native(json.loads(wire)))
 
     with pytest.raises(OSError, match='429'):
-        with paid(path, operator, submit) as db:
-            db.send(KEY, BODY)
+        with paid(path, operator, post) as db:
+            submit(db, KEY, BODY)
     with pytest.raises(RuntimeError, match='unresolved'):
         with archive.journal(path, 'design', freeze='approved'):
             pytest.fail('unresolved hold became readable')
@@ -82,19 +91,19 @@ def test_429_frozen_until_signed_exact_receipt_then_only_same_attempt(tmp_path, 
     with pytest.raises(ValueError, match='no pending'):
         review(path, operator, 'not-executed', signature=signature)
     with pytest.raises(ValueError, match='signed non-execution'):
-        with paid(path, operator, submit, resume=True) as db:
-            db.send((*KEY[:-1], 2), BODY)
-    with paid(path, operator, submit, resume=True) as db:
-        db.send(KEY, BODY)
+        with paid(path, operator, post, resume=True) as db:
+            submit(db, (*KEY[:-1], 2), BODY)
+    with paid(path, operator, post, resume=True) as db:
+        submit(db, KEY, BODY)
     assert len(submissions) == 2 and submissions[0][0] == submissions[1][0] and submissions[0][1] != submissions[1][1]
     with archive.journal(path, 'design', freeze='approved') as db:
         db.start('neutral')
-        db.send(KEY, BODY)
+        submit(db, KEY, BODY)
         assert db.summary()['charged_usd'] == NANO / 1e9 and db.summary()['incidents'] == 1
     with sqlite3.connect(path) as con:
         con.execute('UPDATE resolutions SET signature=zeroblob(64)')
     with pytest.raises(ValueError, match='approval'):
-        with paid(path, operator, submit, resume=True):
+        with paid(path, operator, post, resume=True):
             pytest.fail('corrupt resolution allowed resume')
 
 
@@ -122,7 +131,7 @@ def test_signed_original_survives_each_interruption_without_redispatch(tmp_path,
     monkeypatch.setattr(archive, '_settle', crash)
     with pytest.raises((KeyboardInterrupt, TimeoutError)):
         with paid(path, operator, post) as db:
-            db.send(KEY, BODY)
+            submit(db, KEY, BODY)
     monkeypatch.setattr(archive, '_settle', settle)
     pending = review(path, operator, None)
     assert pending['spent_nano'] == 0 and pending['held_nano'] > NANO
@@ -136,11 +145,11 @@ def test_signed_original_survives_each_interruption_without_redispatch(tmp_path,
             review(path, operator, 'recover')
         signed(path, operator, 'recover', original=original)
     with paid(path, operator, lambda *a, **k: pytest.fail('redispatch'), resume=True) as db:
-        assert db.send(KEY, BODY) == json.loads(original)
+        assert submit(db, KEY, BODY) == json.loads(original)
         db.finish(b'end')
     with archive.journal(path, 'design', freeze='approved') as db:
         db.start('neutral')
-        db.send(KEY, BODY)
+        submit(db, KEY, BODY)
         db.finish(b'end')
         assert db.summary()['charged_usd'] == NANO / 1e9
 
@@ -162,7 +171,7 @@ def test_wrong_served_treatment_cannot_be_replaced_or_released(tmp_path, operato
     post = lambda wire, client_id: (200, 'req_contract', encode(reply))
     with pytest.raises(ValueError):
         with paid(path, operator, post) as db:
-            db.send(KEY, BODY)
+            submit(db, KEY, BODY)
     with pytest.raises(ValueError, match='cannot clear'):
         review(path, operator, 'not-executed')
     with pytest.raises(ValueError):
@@ -179,14 +188,14 @@ def test_interrupted_200_is_not_eligible_for_resubmission(tmp_path, operator):
     path = tmp_path / 'incomplete'
     with pytest.raises(OSError, match='200'):
         with paid(path, operator, lambda wire, client_id: (200, 'req_accepted', None)) as db:
-            db.send(KEY, BODY)
+            submit(db, KEY, BODY)
     with pytest.raises(ValueError, match='cannot clear'):
         review(path, operator, 'not-executed')
     assert review(path, operator, None)['provider_request_id'] == 'req_accepted'
     signed(path, operator, 'recover', original=encode(native(BODY)))
     with archive.journal(path, 'design', freeze='approved') as db:
         db.start('neutral')
-        assert db.send(KEY, BODY)['id'] == 'mock_1'
+        assert submit(db, KEY, BODY)['id'] == 'mock_1'
         assert db.summary()['charged_usd'] == NANO / 1e9
 
 

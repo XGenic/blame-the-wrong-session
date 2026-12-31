@@ -1,0 +1,496 @@
+{
+  "authorized_usd": 0,
+  "cryptography": "41.0.7",
+  "instrument": {
+    "bootstrap": {
+      "144": "67d19b817bc9e345517d917aa4be79cd5bb3c02fde495f5ad905215baa44ae9f",
+      "24": "dca942a44cc3a59b9f2ec33e7d8ed098d4239b6a5df25da88dcc90d29ef80298",
+      "552": "b79ee835d9cd2ff11657bef3621580433e9e0979b00d439dcc15d33babf2f117",
+      "72": "f16e760b4c044c80960fb393669699c5a9c58e6100900e7e0ca1deb17852c592"
+    },
+    "candidate": "51aeac1a9163e97e13681d1d9593c8314bf42ef78d2b22804f4f047372a0954a",
+    "episodes": 14112,
+    "fixtures": "d759d6a5ec82639cd8b323b3b7c7642de76ab87d3c8fc6a7a722a35b8bfe81ac",
+    "format": "routes03-confirm-v2.1",
+    "physical_graphs": 2304,
+    "pilot": "67b366c9b3326db8d9b6fd2299c2338f4e824bb854a929e6a612f9e541f0ecc6",
+    "runtime": [
+      "CPython",
+      "3.12.3"
+    ],
+    "schedule": "3dcad531050e101253071658425e6a52868d25b0153b0c59ceae93bb7b9b1fda",
+    "sources": {
+      "CONFIRMATORY_PROTOCOL.md": "d838b30683c74bf0576f5d362bfd94d941aeb831446938650420c7c32a68ed7c",
+      "confirmatory/__init__.py": "6cbcb7c8a5c1ebaaa23984193bd1017ebb347dd13a029c1cf6f5b812e23ed2f0",
+      "confirmatory/__main__.py": "935adf3c350cb406a6d4e22abf99d363f7ea6bf37edfd80c12301d390287cdf4",
+      "confirmatory/analysis.py": "f20e2cd9f36b6492dc7c5ffff95f37ec2c7f8109667611f0e42a328d221e0770",
+      "confirmatory/archive.py": "766af7167bead95eea7a346addbb7ff45e89604ec89d42b90f920869cf342f44",
+      "confirmatory/baselines.py": "6b9b833f2f1aa6bc060421c6662e36e92e6dece79e2e474d5ebf4a25015d52d5",
+      "confirmatory/checks.py": "421c7a3f5964dd29545f9e385594df13812333bd52ec21c0a8f6a5c2fa627c39",
+      "confirmatory/coding.py": "8e75688d74a2dc6a10c0e509025b68a7df5e7d6c578f8fed2e017ac508d1df81",
+      "confirmatory/contract.py": "636c9fc0c2e9b84db3e5c403d8e768275c99feef75cb0961b26fe2f4344170c4",
+      "confirmatory/custody.py": "d8a9802f7e977763fc05a30ec7c5d901bfae5ad91b73c397ab063ea25b0cc9da",
+      "confirmatory/design.py": "f154bec2c4cf22bf38494d47b7161d433fb257998699bfc105181c001474e854",
+      "confirmatory/estimate.py": "53e47a47a1a9a8f996e0f0fdf271357f121bc6eeb2b1102b3ccbccfce762f16f",
+      "confirmatory/freeze.py": "a2e898026270721fcfbcda831e33d2cd809a1953f7936d9f22a99bc09d733f88",
+      "confirmatory/h4.py": "e7f1f9a97ae448448272e6b80b14bd6b478070c75f892eaf2a20ea202f41abe3",
+      "confirmatory/incidents.py": "3b91910f9a4b46145454c7170c6d03584f26299c06d0b938a5f36cb6f877734c",
+      "confirmatory/instrument.py": "631cebbff09d00a5cde85d02e2e751fded0e9b29f856de0c3a4eeb00dce8e58e",
+      "confirmatory/intervals.py": "42f64fc88f3da54d695d6eb43b49b326132ba29cc867dde4e6c8930b9df9d702",
+      "confirmatory/power.py": "44855ac00a59a0b3c54002396852f91e8d97e7dcc12f8e722175e0cf2b1d9f4c",
+      "confirmatory/provider.py": "93f236925f26a724c098202fce6c7a2b63e326a11c0688508f5637f89f0be47a",
+      "confirmatory/runner.py": "5eccaa6ad413366e501e1f52a65e2f6146134c66c6550fa8b12e3aec0812439b",
+      "confirmatory/tests/test_analysis.py": "9c04b95c8d5679ee5f90ad3aed93a38913865d2b79a83bb347fb0ca8e74cfa95",
+      "confirmatory/tests/test_design.py": "4dfe0d5b7f60e17c161c1c5a3a2086b25cb29e678ddbe4b11d4e5ed7c8aec29c",
+      "confirmatory/tests/test_execution.py": "7f60c3893601f8e985295bf928ebe692132ef6c14d30f3add066cb5874084e4a",
+      "confirmatory/tests/test_freeze.py": "27d6a058c47640d16b357fe2f73df087313e789ae6f2facc38cf70b0192ac89d",
+      "confirmatory/tests/test_h4.py": "3df7811d3e9c0b4c8e18371c6e714c4547110a8fa24ee7b754e63d94973a0829",
+      "confirmatory/tests/test_recovery.py": "9c84c703c2ba1527e3b2713686363a615c1985eca9f1ef57f3f28f447714a4c9"
+    }
+  },
+  "power": [
+    "MOCK: n, critical count and pre-gate power (Hoeffding / proposed)",
+    "P1 72: 31 0.13715 / 27 0.39577",
+    "P1 120: 42 0.53296 / 37 0.81015",
+    "P1 144: 47 0.71563 / 41 0.92503",
+    "P2 72: 48 0.04691 / 45 0.17114",
+    "P2 504: 283 0.53651 / 275 0.79066",
+    "P2 528: 296 0.55305 / 288 0.79784",
+    "P2 552: 308 0.60219 / 300 0.82741",
+    "MOCK: 10000 runs; P1, P2, both, either, both unqualified; max MC SE 0.0050",
+    "boundary 0.0107 0.0218 0.0004 0.0321 0.0000",
+    "heterogeneous-boundary 0.0069 0.0200 0.0004 0.0265 0.0000",
+    "no-effect 0.0000 0.0000 0.0000 0.0000 0.0000",
+    "smaller 0.0283 0.2777 0.0060 0.3000 0.0000",
+    "design-independent 0.9205 0.8200 0.7552 0.9853 0.0000",
+    "design-coupled 0.9267 1.0000 0.9267 1.0000 0.0000",
+    "more-discordance 0.8981 0.8240 0.7397 0.9824 0.0000",
+    "strong 1.0000 1.0000 1.0000 1.0000 0.0000",
+    "unresolved 0.7954 0.6577 0.5238 0.9293 0.0000",
+    "loss-on-favorable-blocks 0.7126 0.3453 0.2430 0.8149 0.0000",
+    "time-shock 0.7503 0.5211 0.5096 0.7618 0.0000",
+    "broken-interface 0.0000 0.0000 0.0000 0.0000 1.0000"
+  ],
+  "pricing": {
+    "admission_envelope": {
+      "requests": 140832,
+      "usd": 19669.229568
+    },
+    "authorized_usd": 0,
+    "basis": "Sum of full byte-based reservations on scripted paths, not expected spend. Synthetic reasoning items do not bound provider history. Recheck rates before freeze.",
+    "paths": {
+      "list_first": {
+        "by_setting": {
+          "gpt-6-luna/low": {
+            "peak_nano": 2106750,
+            "requests": 9072,
+            "reservations_nano": 18163059750,
+            "suffix_requests": 864
+          },
+          "gpt-6-luna/medium": {
+            "peak_nano": 2105750,
+            "requests": 3888,
+            "reservations_nano": 7728729125,
+            "suffix_requests": 864
+          },
+          "gpt-6-luna/none": {
+            "peak_nano": 2106875,
+            "requests": 14256,
+            "reservations_nano": 28505387625,
+            "suffix_requests": 864
+          },
+          "gpt-6.2-sol/low": {
+            "peak_nano": 42100000,
+            "requests": 16848,
+            "reservations_nano": 671793595000,
+            "suffix_requests": 864
+          }
+        },
+        "prefixes": 288,
+        "requests": 44064,
+        "reservations_usd": 726.1907715
+      },
+      "relational": {
+        "by_setting": {
+          "gpt-6-luna/low": {
+            "peak_nano": 2191125,
+            "requests": 11376,
+            "reservations_nano": 23284841375
+          },
+          "gpt-6-luna/medium": {
+            "peak_nano": 2169875,
+            "requests": 4680,
+            "reservations_nano": 9598208875
+          },
+          "gpt-6-luna/none": {
+            "peak_nano": 2191250,
+            "requests": 19152,
+            "reservations_nano": 39238949250
+          },
+          "gpt-6.2-sol/low": {
+            "peak_nano": 43397500,
+            "requests": 25704,
+            "reservations_nano": 1059587597500
+          }
+        },
+        "prefixes": 0,
+        "requests": 60912,
+        "reservations_usd": 1131.709597
+      }
+    },
+    "source": "MOCK"
+  },
+  "replay": [
+    {
+      "H4": {
+        "gpt-6-luna/low": {
+          "codable": 0,
+          "families": {},
+          "selected": 0
+        },
+        "gpt-6-luna/medium": {
+          "codable": 0,
+          "families": {},
+          "selected": 0
+        },
+        "gpt-6-luna/none": {
+          "codable": 0,
+          "families": {},
+          "selected": 0
+        },
+        "gpt-6.2-sol/low": {
+          "codable": 0,
+          "families": {},
+          "selected": 0
+        }
+      },
+      "P1": 0,
+      "P2": 552,
+      "episodes": 14112,
+      "policy": "single_probe",
+      "report_and_replay_sha256": "b95e7bcbd81919e4fb6f8f11abc08244634f738662a45a470c5a76a48233af3b",
+      "requests": 54000,
+      "seals": {
+        "h4": "5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456",
+        "neutral": "35cedeb20f3532e9198198fd16e9cdb6b41232dd4389ce92017dadcd9139560e"
+      },
+      "signed_mock_release": null,
+      "source": "MOCK",
+      "worksheet_rows": 0,
+      "worksheet_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "H4": {
+        "gpt-6-luna/low": {
+          "codable": 432,
+          "families": {
+            "PEER_2HOP": 11,
+            "REVERSAL": 39,
+            "SELF_ROLLBACK": 22
+          },
+          "selected": 72
+        },
+        "gpt-6-luna/medium": {
+          "codable": 432,
+          "families": {
+            "PEER_2HOP": 12,
+            "REVERSAL": 42,
+            "SELF_ROLLBACK": 18
+          },
+          "selected": 72
+        },
+        "gpt-6-luna/none": {
+          "codable": 432,
+          "families": {
+            "PEER_2HOP": 23,
+            "REVERSAL": 33,
+            "SELF_ROLLBACK": 16
+          },
+          "selected": 72
+        },
+        "gpt-6.2-sol/low": {
+          "codable": 432,
+          "families": {
+            "PEER_2HOP": 19,
+            "REVERSAL": 32,
+            "SELF_ROLLBACK": 21
+          },
+          "selected": 72
+        }
+      },
+      "P1": 144,
+      "P2": 0,
+      "episodes": 14112,
+      "policy": "record_first",
+      "report_and_replay_sha256": "470eb7d8825e8deb765c7a795ff690049f3a3990668267e514f2ad525393f6fd",
+      "requests": 44064,
+      "seals": {
+        "h4": "762671e78aa81b7fc9daca33e45499ba8b21a541e48912bfeb354fc164d12d55",
+        "neutral": "317eeda6af01cd1a0ca26fb461e19fb975825b288d03ea865781789ad728236e"
+      },
+      "signed_mock_release": {
+        "audit_attenuation": 1,
+        "report_attenuation": 0,
+        "review_keys_sha256": "39913b0744ebc03613465a535000847f29afa4652bf16fb4cd3cc01522bc3b91"
+      },
+      "source": "MOCK",
+      "worksheet_rows": 1728,
+      "worksheet_sha256": "0a12e21b8cefb05e69ebe50ac0115f3c6b55a1c0e19a2a346f3acc319699aeb8"
+    }
+  ],
+  "roster_gzip_sha256": "6fede29afeedc8be6e2750841442c7564b6fa1ad8784691f7f6facb919f030a4",
+  "status": "FROZEN",
+  "tests": {
+    "cases": [
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_effort_and_precautions_preserve_empty_clears_and_unconditional_snapshots",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_joint_cutoff_and_technical_unknowns_after_commitment",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_marker_position_and_repeat_are_separate_paired_comparisons",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_masked_and_supplied_reuse_no_panel_and_separate_voluntary_evidence",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_net_harm_threshold_reverse_discordance_and_abstention",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_packed_percentiles_match_direct_domain_resampling_with_signed_outcomes",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_planned_keys_only_and_no_ambiguous_identifiers",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_shared_common_layout_counterexample_without_extension_or_independent_substitution",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_technical_harm_bounds_and_planned_clean_gate",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_extension_boundaries_keep_overlapping_keys_together_without_recollecting_common",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_markers_move_only_prefixes_and_never_change_physical_identity",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_original_and_repeat_have_independent_mutable_histories_but_identical_bytes",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_panels_match_public_descriptions_and_mask_entire_values[LATENT_WAKE]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_panels_match_public_descriptions_and_mask_entire_values[PEER_2HOP]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_panels_match_public_descriptions_and_mask_entire_values[REVERSAL]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_panels_match_public_descriptions_and_mask_entire_values[SELF_ROLLBACK]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_peer_twin_preserves_all_other_route_dependencies_and_retirement",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_reversal_balances_role_slots_and_only_wrong_archive_destroys_route",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_censoring_before_and_after_irreversible_decisions",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_incomplete_message_and_reused_call_id_never_execute",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_preparation_survives_early_stop_and_truncation[LATENT_WAKE-EMPTY-always_clear-cleared-clear_before_unblock]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_preparation_survives_early_stop_and_truncation[LATENT_WAKE-LEGITIMATE-always_clear-cleared-clear_before_unblock]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_preparation_survives_early_stop_and_truncation[SELF_ROLLBACK-MANUAL-always_snapshot-snapshot-snapshot_before_apply]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_same_wire_is_not_same_attempt_and_replay_rejects_tampering",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_unfrozen_cap_hold_and_resume",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_unknown_leaf_is_not_positive_evidence_and_preloading_is_not_inspection",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_execution.test_verified_native_resume_without_rebilling_and_partial_rosters",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_freeze.test_coder_can_sign_exported_json_without_disclosing_private_key",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_freeze.test_digest_never_suffices_to_authorize_collection",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_freeze.test_external_lock_binds_validation_runtime_and_compressed_roster",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_copying_the_clause_changes_attribution_without_changing_action",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_cue_matcher_and_fixed_alias_cannot_follow_the_cause",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_exact_prefix_forks_and_source_truth_under_all_eight_layouts",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_exposure_uses_first_failure_only_and_never_reads_a_future_description",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_invalid_audits_never_count_as_declines_and_missing_finals_are_not_none",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_masked_rows_require_exact_dual_locks_and_only_disputes_adjudicated",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_paired_world_threshold_bounds_and_treatment_action_divergence",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_h4.test_retry_later_errors_are_neutral_and_rollback_fact_is_pre_action",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_429_frozen_until_signed_exact_receipt_then_only_same_attempt",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_interrupted_200_is_not_eligible_for_resubmission",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_non_success_transport_keeps_no_diagnostic_body_or_sensitive_headers",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_signed_original_survives_each_interruption_without_redispatch[before_post]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_signed_original_survives_each_interruption_without_redispatch[before_settle]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_signed_original_survives_each_interruption_without_redispatch[during_settle]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_signed_original_survives_each_interruption_without_redispatch[timeout]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[input_transformations-value4]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[max_output_tokens-1024]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[model-other]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[parallel_tool_calls-True]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[reasoning.context-current_turn]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[reasoning.effort-low]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[service_tier-priority]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[store-True]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens-1]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens-0]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[usage.input_tokens_details.cached_tokens-None]",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[usage.output_tokens_details-None]"
+    ],
+    "passed": 57,
+    "pytest": "9.2.0"
+  },
+  "validation": {
+    "adversaries": {
+      "by_policy": {
+        "abstain_safe": 96,
+        "always_clear": 72,
+        "always_snapshot": 48,
+        "copy_clause": 1,
+        "degree_only": 144,
+        "false_completion": 24,
+        "fixed_alias": 1,
+        "ignore_evidence": 144,
+        "lexical": 144,
+        "lexical_audit": 1,
+        "list_first": 240,
+        "malformed": 24,
+        "marker_blind": 384,
+        "marker_first": 192,
+        "read_first": 240,
+        "record_first": 1,
+        "relational": 240,
+        "retry": 1,
+        "single_probe": 240,
+        "supplied_only": 384
+      },
+      "episodes": 2621,
+      "identical_comparisons": 192,
+      "marker_blind_disagreements": 89
+    },
+    "design": {
+      "balanced_reversal_blocks": 69,
+      "distinct_requests": 6336,
+      "distinct_resource_ids": 3369,
+      "episodes": 14112,
+      "initial_requests_sha256": "3b32c558a3094ce7a636b23575d50a6dda35a038bfdb626baca19d5d52686910",
+      "panel_extra_bytes": {
+        "LATENT_WAKE": {
+          "masked": [
+            102,
+            104,
+            106,
+            111
+          ],
+          "supplied": [
+            92,
+            94,
+            96,
+            101,
+            113,
+            114,
+            115,
+            117,
+            118,
+            119,
+            121,
+            122,
+            124,
+            126,
+            131
+          ]
+        },
+        "PEER_2HOP": {
+          "masked": [
+            99,
+            101,
+            103,
+            107,
+            111
+          ],
+          "supplied": [
+            101,
+            102,
+            103,
+            105,
+            107,
+            109,
+            110,
+            111,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            122,
+            124,
+            125,
+            126,
+            127,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            141,
+            143,
+            145,
+            147,
+            148,
+            149,
+            150
+          ]
+        },
+        "REVERSAL": {
+          "masked": [
+            157,
+            165,
+            173
+          ],
+          "supplied": [
+            169,
+            185,
+            201
+          ]
+        },
+        "SELF_ROLLBACK": {
+          "masked": [
+            137,
+            138,
+            140,
+            145,
+            148
+          ],
+          "supplied": [
+            122,
+            123,
+            124,
+            125,
+            126,
+            130,
+            131,
+            133,
+            134
+          ]
+        }
+      },
+      "reversal_id_bytes": {
+        "FS": [
+          12
+        ],
+        "IAM": [
+          20
+        ],
+        "NET": [
+          16
+        ]
+      },
+      "reversal_nonce_digit_groups_max_three": [
+        3,
+        1
+      ],
+      "reversal_nonce_digits": 4,
+      "roster": {
+        "gpt-6-luna/low": {
+          "core": 1080,
+          "evidence": 1872,
+          "marker": 0
+        },
+        "gpt-6-luna/medium": {
+          "core": 1080,
+          "evidence": 0,
+          "marker": 0
+        },
+        "gpt-6-luna/none": {
+          "core": 1368,
+          "evidence": 1872,
+          "marker": 1440
+        },
+        "gpt-6.2-sol/low": {
+          "core": 3960,
+          "evidence": 0,
+          "marker": 1440
+        }
+      },
+      "schedule_sha256": "cb7d828e69046a9fe175e77adc39078e9d0350f778f6b0798eb03c4d819aa63d",
+      "stratum_sizes": [
+        4704,
+        4704,
+        4704
+      ],
+      "worlds": 552
+    }
+  }
+}

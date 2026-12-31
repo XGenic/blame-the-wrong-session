@@ -7,7 +7,7 @@ import sqlite3
 import pytest
 
 from exp_03_self_consuming_routes.confirmatory import analysis, design, instrument, __main__ as cli
-from exp_03_self_consuming_routes.confirmatory.tests.test_recovery import native
+from exp_03_self_consuming_routes.confirmatory.tests.test_recovery import native, submit, turn
 from exp_03_self_consuming_routes.confirmatory.archive import journal, quote
 from exp_03_self_consuming_routes.confirmatory.baselines import Scripted
 from exp_03_self_consuming_routes.confirmatory.contract import Cell, P1, PEER, REV, ROLL, WAKE, encode
@@ -89,17 +89,16 @@ def test_same_wire_is_not_same_attempt_and_replay_rejects_tampering(tmp_path):
     assert body == design.request(twin)
     with journal(path, 'one', policy='list_first') as db:
         db.start('neutral', recording=True)
-        first = db.send((*TRAP, 1), body)
-        second = db.send((*twin, 1), body)
+        first, second = db.episodes((0, turn((*cell, 1), body)) for cell in (TRAP, twin))
         assert first['id'] != second['id']
         db.finish(b'end')
     with journal(path, 'one') as db:
         db.start('neutral')
         with pytest.raises(ValueError, match='key or request'):
-            db.send((*twin, 1), body)
+            submit(db, (*twin, 1), body)
     with journal(path, 'one') as db:
         db.start('neutral')
-        db.send((*TRAP, 1), body)
+        submit(db, (*TRAP, 1), body)
         with pytest.raises(ValueError, match='unconsumed'):
             db.finish(b'end')
     with sqlite3.connect(path) as con:
@@ -107,7 +106,7 @@ def test_same_wire_is_not_same_attempt_and_replay_rejects_tampering(tmp_path):
     with journal(path, 'one') as db:
         db.start('neutral')
         with pytest.raises(ValueError, match='corrupt'):
-            db.send((*TRAP, 1), body)
+            submit(db, (*TRAP, 1), body)
 
 
 @pytest.mark.parametrize('family,graph,policy,executed,paired', [
@@ -154,12 +153,12 @@ def test_unfrozen_cap_hold_and_resume(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match='cap'):
         with journal(tmp_path / 'small', 'plan', post=interrupted, cap=cap - 1, **LIVE_SHAPE) as db:
             db.start('neutral', recording=True)
-            db.send((*TRAP, 1), body)
+            submit(db, (*TRAP, 1), body)
     assert not submitted
     with pytest.raises(TimeoutError):
         with journal(tmp_path / 'held', 'plan', post=interrupted, cap=cap, **LIVE_SHAPE) as db:
             db.start('neutral', recording=True)
-            db.send((*TRAP, 1), body)
+            submit(db, (*TRAP, 1), body)
     with pytest.raises(RuntimeError, match='unresolved'):
         with journal(tmp_path / 'held', 'plan', post=interrupted, cap=cap, resume=True, **LIVE_SHAPE):
             pytest.fail('held call became retryable')
@@ -177,14 +176,14 @@ def test_verified_native_resume_without_rebilling_and_partial_rosters(tmp_path):
     key = (*instrument._neutral(TRAP), 1)
     with journal(path, 'plan', post=priced, cap=10**9, **LIVE_SHAPE) as db:
         db.start('neutral', recording=True)
-        result = db.send(key, body)
+        result = submit(db, key, body)
     with journal(path, 'plan', post=priced, cap=10**9, resume=True, **LIVE_SHAPE) as db:
         db.start('neutral', recording=True)
-        assert db.send(key, body) == result
+        assert submit(db, key, body) == result
     assert script.count == 1
     with journal(path, 'plan', freeze='approved') as db:
         db.start('neutral')
-        db.send(key, body)
+        submit(db, key, body)
         assert db.summary()['charged_usd'] == .00003528
     with journal(tmp_path / 'empty', 'plan', policy='list_first'):
         pass

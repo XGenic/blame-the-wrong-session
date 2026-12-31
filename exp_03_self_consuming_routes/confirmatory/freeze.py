@@ -21,6 +21,8 @@ from .instrument import LOCK, ROOT, execute, manifest
 
 EVIDENCE = ROOT / 'FREEZE.json'
 ROSTER = ROOT / 'roster.jsonl.gz'
+SERIAL = ROOT / 'v0.2.1'
+PARENT = '5a1a5b028281d3cbdf3ad617b725f862bbbf7c034e2173e298b810cb4697e300'
 
 
 def _hash(path):
@@ -120,24 +122,46 @@ def _mock(work, candidate, policy):
             'worksheet_sha256': sha256(custody.document(sheet)).hexdigest()}
 
 
+def _unchanged(report):
+    """The scheduling amendment must reproduce the serial design and scientific controls."""
+    raw = (SERIAL / EVIDENCE.name).read_bytes()
+    if (SERIAL / LOCK.name).read_text().strip() != PARENT or sha256(raw).hexdigest() != PARENT:
+        raise ValueError('serial parent receipt differs')
+    parent = decode(raw)
+    for field in ('pilot', 'fixtures', 'schedule', 'episodes', 'physical_graphs', 'bootstrap', 'runtime'):
+        if report['instrument'][field] != parent['instrument'][field]:
+            raise ValueError('changed frozen design: ' + field)
+    for field in ('roster_gzip_sha256', 'power', 'validation', 'pricing'):
+        if custody.document(report[field]) != custody.document(parent[field]):
+            raise ValueError('changed serial control: ' + field)
+    for new, old in zip(report['replay'], parent['replay'], strict=True):
+        # The report version changes, not the native traffic, scores, or masked worksheet.
+        for field in ('policy', 'seals', 'P1', 'P2', 'requests', 'worksheet_sha256', 'signed_mock_release'):
+            if new[field] != old[field]:
+                raise ValueError('changed mock replay: ' + field)
+
+
 def publish():
-    if any(p.exists() for p in (LOCK, EVIDENCE, ROSTER)):
+    if any(p.exists() for p in (LOCK, EVIDENCE)):
         raise ValueError('existing freeze artifacts; never overwrite or refreeze in place')
     with TemporaryDirectory(dir=ROOT) as tmp:
         work = Path(tmp)
-        roster = work / ROSTER.name
-        with gzip.GzipFile(filename=str(roster), mode='xb', mtime=0) as stream:
-            candidate = manifest(stream)
+        candidate = manifest()
+        with gzip.open(ROSTER, 'rb') as stream:
+            if file_digest(stream, 'sha256').hexdigest() != candidate['schedule']:
+                raise ValueError('amendment requires the original roster')
         tests = _tests(work)
         validation = {'design': design.validate(), 'adversaries': checks.adversaries()}
         with ProcessPoolExecutor(max_workers=4) as pool:
             sizing = pool.submit(_power)
             pricing = pool.submit(estimate, ('relational', 'list_first'))
             runs = [pool.submit(_mock, work, candidate['candidate'], p) for p in ('single_probe', 'record_first')]
-            report = {'instrument': candidate, 'roster_gzip_sha256': _hash(roster), 'authorized_usd': 0,
+            report = {'instrument': candidate, 'roster_gzip_sha256': _hash(ROSTER), 'authorized_usd': 0,
+                      'supersedes': PARENT,
                       'status': 'FROZEN', 'cryptography': cryptography.__version__, 'tests': tests,
                       'validation': validation, 'power': sizing.result(), 'pricing': pricing.result(),
                       'replay': [r.result() for r in runs]}
+        _unchanged(report)
         if manifest() != candidate:
             raise RuntimeError('instrument changed during validation')
         raw = custody.document(report)
@@ -145,7 +169,7 @@ def publish():
         evidence.write_bytes(raw)
         lock = work / LOCK.name
         lock.write_text(sha256(raw).hexdigest() + '\n')
-        for p in (roster, evidence, lock):
+        for p in (evidence, lock):
             os.link(p, ROOT / p.name)
     return {'freeze': approved(candidate), 'authorized_usd': 0, 'tests': tests['passed'],
             'validation': validation, 'power': report['power'], 'replay': report['replay']}

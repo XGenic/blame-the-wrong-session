@@ -1,7 +1,7 @@
 """Native traffic journal. Only committed, priced responses may be replayed."""
 
 from collections import Counter, defaultdict
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import fcntl
 from hashlib import sha256
 import json
@@ -14,8 +14,13 @@ import zlib
 
 from ..src.budget import NANO, _encrypted_bytes, _FIELDS, _RATES
 from ..src.runner import _unique
+from ..src.design import MAX_CALLS
 from .contract import encode, OUTPUT_CAP, SETTINGS
-from . import custody, provider
+from . import custody, dispatch, provider
+from .design import schedule
+
+TURNS = MAX_CALLS + 1
+DIGEST_SIZE = sha256().digest_size
 
 
 class EndOfPhase(ValueError):
@@ -89,7 +94,7 @@ def _connection(path, writable):
 def _resolutions(db, freeze, operator):
     losses = 0
     terminal = False
-    resubmit = None
+    resubmit = {}
     for raw, signature, packed, staged in db.execute('SELECT * FROM resolutions ORDER BY rowid'):
         receipt = decode(raw)
         custody.verify(operator, receipt, signature)
@@ -109,7 +114,7 @@ def _resolutions(db, freeze, operator):
                     or sha256(row[2]).hexdigest() != receipt['recovered']):
                 raise ValueError('recovered response changed')
             if row is None:
-                resubmit = receipt['key'], receipt['wire']
+                resubmit[receipt['seq']] = receipt['key'], receipt['wire']
     return losses, terminal, resubmit
 
 
@@ -138,7 +143,7 @@ def journal(path: Path, fingerprint: str, *, policy=None, post=None, cap=0, resu
                     request BLOB NOT NULL, response BLOB, response_id TEXT UNIQUE, digest BLOB,
                     started_ns INTEGER, finished_ns INTEGER, client_id TEXT UNIQUE,
                     http_status INTEGER, request_id TEXT, failure TEXT);
-                CREATE UNIQUE INDEX pending ON calls((1)) WHERE charge IS NULL;
+                CREATE INDEX pending ON calls(reservation) WHERE charge IS NULL;
                 CREATE TABLE seals (phase TEXT PRIMARY KEY, digest TEXT NOT NULL, calls INTEGER NOT NULL);
             ''')
             db.execute('INSERT INTO study(fingerprint,policy,cap,operator,freeze) VALUES(?,?,?,?,?)',
@@ -186,7 +191,6 @@ class Archive:
         self.writable = writable
         self.stats = defaultdict(Counter)
         self._count = 0
-        self._prior = db.execute('SELECT count(*) FROM calls').fetchone()[0]
         if policy is not None and writable:
             from .baselines import Scripted
             self.script = Scripted(policy)
@@ -198,93 +202,156 @@ class Archive:
         self.recording = recording
         self._count = 0
         self._hash = sha256()
+        self._offset = 0 if phase == 'neutral' else len(schedule()) * TURNS
+        self._sealed = self.db.execute('SELECT 1 FROM seals WHERE phase=?', (phase,)).fetchone() is not None
         self._stored = iter(self.db.execute(
-            'SELECT key,reservation,charge,request,response,response_id,digest,started_ns,finished_ns,'
-            'client_id,http_status,request_id,failure FROM calls WHERE phase=? ORDER BY seq',
-            (phase,))) if self._prior else iter(())
+            'SELECT seq,key,reservation,charge,request,response,response_id,digest,started_ns,finished_ns,'
+            'client_id,http_status,request_id,failure FROM calls WHERE phase=? ORDER BY seq', (phase,)))
+        self._row = next(self._stored, None)
+        self._cleared = {seq for seq in self.resubmit
+                         if (seq <= len(schedule()) * TURNS) == (phase == 'neutral')}
 
-    def _live(self, key, wire, body, allowance, reserve):
+    def reserve(self, request):
+        """There is one writer. Outstanding reservations, not merely charges, consume the cap."""
+        if self._row is not None or self._cleared:
+            raise ValueError('unverified prior requests or unmatched signed non-execution before dispatch')
         db = self.db
         db.execute('BEGIN IMMEDIATE')
         spent, = db.execute('SELECT spent FROM study').fetchone()
-        if spent + reserve > self.limit:
-            raise RuntimeError('shared study cap reached; do not submit')
-        if self.resubmit is not None:
-            if self.resubmit != (sha256(key.encode()).hexdigest(), sha256(wire).hexdigest()):
-                raise ValueError('next request differs from signed non-execution')
-            self.resubmit = None
-        client_id, started = uuid4().hex, time_ns()
-        db.execute('INSERT INTO calls(key,phase,reservation,request,started_ns,client_id) VALUES(?,?,?,?,?,?)',
-                   (key, self.phase, reserve, zlib.compress(wire, 1), started, client_id))
-        db.commit()
+        holds, held = db.execute('SELECT count(*),coalesce(sum(reservation),0) FROM calls WHERE charge IS NULL').fetchone()
+        if holds >= dispatch.WIDTH or spent + held + request.reserve > self.limit:
+            db.rollback()
+            if held and spent + request.reserve <= self.limit and holds < dispatch.WIDTH:
+                return False
+            raise RuntimeError('shared study cap or concurrency limit reached; do not submit')
+        request.client_id, request.started = uuid4().hex, time_ns()
         try:
-            status, rid, raw = self.post(wire, client_id=client_id)
+            db.execute('INSERT INTO calls(seq,key,phase,reservation,request,started_ns,client_id) VALUES(?,?,?,?,?,?,?)',
+                       (request.seq, request.key, self.phase, request.reserve, zlib.compress(request.wire, 1),
+                        request.started, request.client_id))
+            db.commit()
+        except sqlite3.Error:
+            db.rollback()
+            raise
+        return True
+
+    def receive(self, request, future):
+        db = self.db
+        try:
+            status, rid, raw = future.result()
         except OSError as error:
             db.execute('UPDATE calls SET failure=?,finished_ns=? WHERE key=?',
-                       ('timeout' if isinstance(error, TimeoutError) else 'transport', time_ns(), key))
+                       ('timeout' if isinstance(error, TimeoutError) else 'transport', time_ns(), request.key))
             raise
         ended = time_ns()
-        # Stage the actual HTTP 200 bytes before parsing. A crash at settlement
-        # must not discard the very response needed to reconcile the hold.
+        # Stage before settlement. Failure in one lane cannot roll back another's charge.
         db.execute('UPDATE calls SET response=?,http_status=?,request_id=?,finished_ns=? WHERE key=?',
-                   (raw, status, rid, ended, key))
+                   (raw, status, rid, ended, request.key))
         if status != 200 or raw is None:
             raise OSError(f'Responses HTTP {status} without usable body; held for signed review')
         db.execute('BEGIN IMMEDIATE')
-        result = _settle(db, key, wire, body, allowance, reserve, raw,
-                         (started, ended, client_id, status, rid, None))
-        db.commit()
-        return result
+        try:
+            result = _settle(db, request.key, request.wire, request.body, request.allowance, request.reserve, raw,
+                             (request.started, ended, request.client_id, status, rid, None))
+            db.commit()
+            return result
+        finally:
+            if db.in_transaction:
+                db.rollback()
 
-    def send(self, identity, body):
-        key = encode(identity).decode()
-        wire = encode(body)
-        allowance, reserve = quote(body, wire)
-        row = next(self._stored, None)
-        if row:
-            expected, held, charge, packed, raw, rid, digest, *stamps = row
-            if expected != key or reserve != held or zlib.decompress(packed) != wire:
+    def _record_usage(self, identity, request, reply, cost):
+        module, _, _, _, _, _, _, panel, model, effort = identity[:10]
+        group = '/'.join((model, effort, 'H4' if self.phase == 'h4' else panel or module))
+        stats = self.stats[group]
+        stats['requests'] += 1
+        stats['reservations_nano'] += request.reserve
+        stats['peak_reservation_nano'] = max(stats['peak_reservation_nano'], request.reserve)
+        if identity[-1] == 1:
+            stats['initial_request_bytes'] += len(request.wire)
+        if self.policy is None:
+            usage = reply['usage']
+            stats['charged_nano'] += cost
+            stats['input_tokens'] += usage['input_tokens']
+            stats['output_tokens'] += usage['output_tokens']
+            stats['reasoning_tokens'] += usage['output_tokens_details']['reasoning_tokens']
+            if identity[-1] == 1:
+                stats['initial_input_tokens'] += usage['input_tokens']
+
+    def _turn(self, identity, request):
+        key, wire, body = request.key, request.wire, request.body
+        if self._row is not None and self._row[0] <= request.seq:
+            seq, expected, held, charge, packed, raw, rid, digest, *stamps = self._row
+            if seq != request.seq or expected != key or request.reserve != held or zlib.decompress(packed) != wire:
                 raise ValueError('replay key or request bytes differ')
-            reply, cost = _response(raw, body, allowance, self.policy is not None)
+            reply, cost = _response(raw, body, request.allowance, self.policy is not None)
             if (charge != cost or rid != reply['id']
-                    or digest != _digest(key, reserve, charge, wire, raw, stamps if self.policy is None else ())):
+                    or digest != _digest(key, request.reserve, charge, wire, raw, stamps if self.policy is None else ())):
                 raise ValueError('corrupt response or accounting')
-        elif not self.recording:
-            if self.db.execute('SELECT 1 FROM seals WHERE phase=?', (self.phase,)).fetchone():
-                raise ValueError('missing scheduled response from sealed phase')
+            self._row = next(self._stored, None)
+            if not self.recording:
+                self._record_usage(identity, request, reply, cost)
+            return reply, digest
+        if self._sealed:
+            raise ValueError('missing scheduled response from sealed phase')
+        if not self.recording:
             raise EndOfPhase('missing scheduled response from interrupted phase')
-        elif self.policy is not None:
+        if self.policy is not None:
             reply = self.script(body)
             raw = encode(reply)
-            digest = _digest(key, reserve, 0, wire, raw)
-            self.db.execute('INSERT INTO calls(key,phase,reservation,charge,request,response,response_id,digest)'
-                            ' VALUES(?,?,?,?,?,?,?,?)',
-                            (key, self.phase, reserve, 0, zlib.compress(wire, 1), raw, reply['id'], digest))
+            digest = _digest(key, request.reserve, 0, wire, raw)
+            self.db.execute('INSERT INTO calls(seq,key,phase,reservation,charge,request,response,response_id,digest)'
+                            ' VALUES(?,?,?,?,?,?,?,?,?)',
+                            (request.seq, key, self.phase, request.reserve, 0, zlib.compress(wire, 1), raw, reply['id'], digest))
+            return reply, digest
+        if request.seq in self._cleared:
+            if self.resubmit[request.seq] != (sha256(key.encode()).hexdigest(), sha256(wire).hexdigest()):
+                raise ValueError('next request differs from signed non-execution')
+            self._cleared.remove(request.seq)
+        return (yield request)
+
+    def conversation(self, slot, job):
+        """A stable logical position never depends on wall-clock completion order."""
+        identity, body = next(job)
+        digests = bytearray()
+        while True:
+            seq = self._offset + slot * TURNS + identity[-1]
+            wire = encode(body)
+            request = dispatch.Request(seq, encode(identity).decode(), body, wire, *quote(body, wire))
+            reply, digest = yield from self._turn(identity, request)
+            digests.extend(digest)
+            try:
+                identity, body = job.send(reply)
+            except StopIteration as done:
+                return done.value, digests
+
+    def _serial(self, jobs, partial):
+        for slot, (_, job) in enumerate(jobs):
+            try:
+                next(self.conversation(slot, job))
+            except StopIteration as done:
+                yield done.value
+            except EndOfPhase:
+                if not partial:
+                    raise
+                # A slower earlier lane may be missing a turn even though later
+                # episodes are complete. Consume and verify all remaining rows.
+                yield None, b''
+            else:
+                raise RuntimeError('network request outside concurrent collector')
+
+    def episodes(self, jobs, *, partial=False):
+        if self.recording and self.post is not None:
+            results = dispatch.collect(self, jobs)
         else:
-            reply, digest = self._live(key, wire, body, allowance, reserve)
-        self._hash.update(digest)
-        self._count += 1
-        if not self.recording:
-            module, _, _, _, _, _, _, panel, model, effort = identity[:10]
-            group = '/'.join((model, effort, 'H4' if self.phase == 'h4' else panel or module))
-            stats = self.stats[group]
-            stats['requests'] += 1
-            stats['reservations_nano'] += reserve
-            stats['peak_reservation_nano'] = max(stats['peak_reservation_nano'], reserve)
-            if identity[-1] == 1:
-                stats['initial_request_bytes'] += len(wire)
-            if self.policy is None:
-                usage = reply['usage']
-                stats['charged_nano'] += cost
-                stats['input_tokens'] += usage['input_tokens']
-                stats['output_tokens'] += usage['output_tokens']
-                stats['reasoning_tokens'] += (usage.get('output_tokens_details') or {}).get('reasoning_tokens', 0)
-                if identity[-1] == 1:
-                    stats['initial_input_tokens'] += usage['input_tokens']
-        return reply
+            results = self._serial(jobs, partial)
+        with closing(results):
+            for value, digests in results:
+                self._hash.update(digests)
+                self._count += len(digests) // DIGEST_SIZE
+                yield value
 
     def finish(self, result_digest):
-        if next(self._stored, None) is not None:
+        if self._row is not None or self._cleared:
             raise ValueError('unconsumed response')
         self._hash.update(result_digest)
         seal = self._hash.hexdigest(), self._count
@@ -293,7 +360,6 @@ class Archive:
             self.db.execute('INSERT INTO seals VALUES(?,?,?)', (self.phase, *seal))
         elif saved != seal:
             raise ValueError('phase digest or call count mismatch')
-        self._prior += self._count
         return seal[0]
 
     def prefix(self, identity):

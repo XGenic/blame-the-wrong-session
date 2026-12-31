@@ -16,20 +16,22 @@ def review(path, freeze, operator, *, decision=None, evidence=None, original=Non
         study, mode, limit, spent, signer, approved = db.execute('SELECT * FROM study').fetchone()
         if mode is not None or not approved or (approved, signer) != (freeze, operator):
             raise ValueError('wrong study freeze or operator')
-        _, terminal, _ = _resolutions(db, freeze, operator)
+        losses, terminal, _ = _resolutions(db, freeze, operator)
         row = db.execute('SELECT seq,key,phase,reservation,request,response,started_ns,finished_ns,'
-                         'client_id,http_status,request_id,failure FROM calls WHERE charge IS NULL').fetchone()
-        if not row or terminal:
+                         'client_id,http_status,request_id,failure FROM calls WHERE charge IS NULL ORDER BY seq LIMIT 1').fetchone()
+        if not row:
             raise ValueError('no pending submission')
         seq, key, phase, reserve, packed, staged, started, ended, client, status, rid, failure = row
         wire = zlib.decompress(packed)
         body = decode(wire)
         allowance, price = quote(body, wire)
-        if (price != reserve or spent + reserve > limit or
-                spent != db.execute('SELECT coalesce(sum(charge),0) FROM calls').fetchone()[0]):
+        count, held = db.execute('SELECT count(*),sum(reservation) FROM calls WHERE charge IS NULL').fetchone()
+        if (price != reserve or spent + held > limit or
+                spent != losses + db.execute('SELECT coalesce(sum(charge),0) FROM calls').fetchone()[0]):
             raise ValueError('inconsistent reservation or spent amount')
         receipt = {'purpose': 'routes03-incident', 'freeze': freeze, 'instrument': study, 'operator': signer,
                    'cap_nano': limit, 'spent_nano': spent, 'held_nano': reserve, 'seq': seq, 'phase': phase,
+                   'pending_count': count, 'total_held_nano': held, 'previously_terminated': terminal,
                    'key': sha256(key.encode()).hexdigest(), 'wire': sha256(wire).hexdigest(),
                    'started_ns': started, 'finished_ns': ended, 'client_id': client, 'http_status': status,
                    'provider_request_id': rid, 'failure': failure or ('interrupted' if status is None else
@@ -75,4 +77,5 @@ def review(path, freeze, operator, *, decision=None, evidence=None, original=Non
             db.execute('DELETE FROM calls WHERE seq=? AND charge IS NULL', (seq,))
             db.execute('UPDATE study SET spent=spent+?', (receipt['charge_nano'],))
         db.commit()
-        return {'resolved': receipt, 'submitted': False, 'terminal': decision == 'terminate'}
+        return {'resolved': receipt, 'submitted': False, 'terminal': terminal or decision == 'terminate',
+                'pending_count': count - 1}

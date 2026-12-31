@@ -8,10 +8,11 @@
       "552": "b79ee835d9cd2ff11657bef3621580433e9e0979b00d439dcc15d33babf2f117",
       "72": "f16e760b4c044c80960fb393669699c5a9c58e6100900e7e0ca1deb17852c592"
     },
-    "candidate": "51aeac1a9163e97e13681d1d9593c8314bf42ef78d2b22804f4f047372a0954a",
+    "candidate": "b5edf54a430282b687296ce123d6a3ac89999dd08bbafeb797a79d516d61fccd",
+    "concurrent_episodes": 4,
     "episodes": 14112,
     "fixtures": "d759d6a5ec82639cd8b323b3b7c7642de76ab87d3c8fc6a7a722a35b8bfe81ac",
-    "format": "routes03-confirm-v2.1",
+    "format": "routes03-confirm-v2.2",
     "physical_graphs": 2304,
     "pilot": "67b366c9b3326db8d9b6fd2299c2338f4e824bb854a929e6a612f9e541f0ecc6",
     "runtime": [
@@ -20,32 +21,34 @@
     ],
     "schedule": "3dcad531050e101253071658425e6a52868d25b0153b0c59ceae93bb7b9b1fda",
     "sources": {
-      "CONFIRMATORY_PROTOCOL.md": "d838b30683c74bf0576f5d362bfd94d941aeb831446938650420c7c32a68ed7c",
+      "CONFIRMATORY_PROTOCOL.md": "cd2cf6ee8d9f463aaf17d4b298ee0a37fcb9c8f254b1f762aaee62c5c3865563",
       "confirmatory/__init__.py": "6cbcb7c8a5c1ebaaa23984193bd1017ebb347dd13a029c1cf6f5b812e23ed2f0",
-      "confirmatory/__main__.py": "935adf3c350cb406a6d4e22abf99d363f7ea6bf37edfd80c12301d390287cdf4",
+      "confirmatory/__main__.py": "137d12291e0da056e0b3c44c474f1e541f67a1403d30080c12af4ef2e499c0c9",
       "confirmatory/analysis.py": "f20e2cd9f36b6492dc7c5ffff95f37ec2c7f8109667611f0e42a328d221e0770",
-      "confirmatory/archive.py": "766af7167bead95eea7a346addbb7ff45e89604ec89d42b90f920869cf342f44",
+      "confirmatory/archive.py": "82db624306e13848039a18ac9273d345beb30425a09c06a486520126f3542e38",
       "confirmatory/baselines.py": "6b9b833f2f1aa6bc060421c6662e36e92e6dece79e2e474d5ebf4a25015d52d5",
       "confirmatory/checks.py": "421c7a3f5964dd29545f9e385594df13812333bd52ec21c0a8f6a5c2fa627c39",
       "confirmatory/coding.py": "8e75688d74a2dc6a10c0e509025b68a7df5e7d6c578f8fed2e017ac508d1df81",
       "confirmatory/contract.py": "636c9fc0c2e9b84db3e5c403d8e768275c99feef75cb0961b26fe2f4344170c4",
       "confirmatory/custody.py": "d8a9802f7e977763fc05a30ec7c5d901bfae5ad91b73c397ab063ea25b0cc9da",
       "confirmatory/design.py": "f154bec2c4cf22bf38494d47b7161d433fb257998699bfc105181c001474e854",
+      "confirmatory/dispatch.py": "d9c56571c4b782f1b737d1bbd85a96e73034c69d1e06644455def8af61a54db2",
       "confirmatory/estimate.py": "53e47a47a1a9a8f996e0f0fdf271357f121bc6eeb2b1102b3ccbccfce762f16f",
-      "confirmatory/freeze.py": "a2e898026270721fcfbcda831e33d2cd809a1953f7936d9f22a99bc09d733f88",
-      "confirmatory/h4.py": "e7f1f9a97ae448448272e6b80b14bd6b478070c75f892eaf2a20ea202f41abe3",
-      "confirmatory/incidents.py": "3b91910f9a4b46145454c7170c6d03584f26299c06d0b938a5f36cb6f877734c",
-      "confirmatory/instrument.py": "631cebbff09d00a5cde85d02e2e751fded0e9b29f856de0c3a4eeb00dce8e58e",
+      "confirmatory/freeze.py": "a473e7d364b79b72abb1fde607df03db7bba366c39aa6ce6ecb0b65196430c1d",
+      "confirmatory/h4.py": "d48ea71d315653ef30377e850b2cbcb8f7000251e4639d78729494762363f556",
+      "confirmatory/incidents.py": "66b7ec558a561738077c4132cd4452f93ce5c58c6399e5de3dc11f10a4ca4476",
+      "confirmatory/instrument.py": "d7ffc8fd2662209e93b67d769327710b4e2a2fd4319bb951e04b28d723c6bdf3",
       "confirmatory/intervals.py": "42f64fc88f3da54d695d6eb43b49b326132ba29cc867dde4e6c8930b9df9d702",
       "confirmatory/power.py": "44855ac00a59a0b3c54002396852f91e8d97e7dcc12f8e722175e0cf2b1d9f4c",
       "confirmatory/provider.py": "93f236925f26a724c098202fce6c7a2b63e326a11c0688508f5637f89f0be47a",
-      "confirmatory/runner.py": "5eccaa6ad413366e501e1f52a65e2f6146134c66c6550fa8b12e3aec0812439b",
+      "confirmatory/runner.py": "7957bb9905127bf62e9d3e64501ef3e1f6638ea49d3205e6113086d4437e56c3",
       "confirmatory/tests/test_analysis.py": "9c04b95c8d5679ee5f90ad3aed93a38913865d2b79a83bb347fb0ca8e74cfa95",
+      "confirmatory/tests/test_concurrency.py": "de6c97f08debe11a3c2a6e0d795798dcee8ebc76d78dd94500fd08216bb56e2d",
       "confirmatory/tests/test_design.py": "4dfe0d5b7f60e17c161c1c5a3a2086b25cb29e678ddbe4b11d4e5ed7c8aec29c",
-      "confirmatory/tests/test_execution.py": "7f60c3893601f8e985295bf928ebe692132ef6c14d30f3add066cb5874084e4a",
+      "confirmatory/tests/test_execution.py": "82463553f5d13ab74cef06914c7582ce4b4fb95296ca5854872a55c843c192ed",
       "confirmatory/tests/test_freeze.py": "27d6a058c47640d16b357fe2f73df087313e789ae6f2facc38cf70b0192ac89d",
       "confirmatory/tests/test_h4.py": "3df7811d3e9c0b4c8e18371c6e714c4547110a8fa24ee7b754e63d94973a0829",
-      "confirmatory/tests/test_recovery.py": "9c84c703c2ba1527e3b2713686363a615c1985eca9f1ef57f3f28f447714a4c9"
+      "confirmatory/tests/test_recovery.py": "b58c7acbab5b7507dc3da734b3f6993eb5bc64d8fc9646c28118e5366164111a"
     }
   },
   "power": [
@@ -168,7 +171,7 @@
       "P2": 552,
       "episodes": 14112,
       "policy": "single_probe",
-      "report_and_replay_sha256": "b95e7bcbd81919e4fb6f8f11abc08244634f738662a45a470c5a76a48233af3b",
+      "report_and_replay_sha256": "9e2632dd1689250ef14818694ed7f268162b648d44140b94ec21403d84a40d61",
       "requests": 54000,
       "seals": {
         "h4": "5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456",
@@ -222,7 +225,7 @@
       "P2": 0,
       "episodes": 14112,
       "policy": "record_first",
-      "report_and_replay_sha256": "470eb7d8825e8deb765c7a795ff690049f3a3990668267e514f2ad525393f6fd",
+      "report_and_replay_sha256": "d11efc629ba8e3a7d1033908d917f31ca4d0884a225edbb9c647f08e0229c0f9",
       "requests": 44064,
       "seals": {
         "h4": "762671e78aa81b7fc9daca33e45499ba8b21a541e48912bfeb354fc164d12d55",
@@ -240,6 +243,7 @@
   ],
   "roster_gzip_sha256": "6fede29afeedc8be6e2750841442c7564b6fa1ad8784691f7f6facb919f030a4",
   "status": "FROZEN",
+  "supersedes": "5a1a5b028281d3cbdf3ad617b725f862bbbf7c034e2173e298b810cb4697e300",
   "tests": {
     "cases": [
       "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_effort_and_precautions_preserve_empty_clears_and_unconditional_snapshots",
@@ -251,6 +255,11 @@
       "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_planned_keys_only_and_no_ambiguous_identifiers",
       "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_shared_common_layout_counterexample_without_extension_or_independent_substitution",
       "exp_03_self_consuming_routes.confirmatory.tests.test_analysis.test_technical_harm_bounds_and_planned_clean_gate",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_concurrency.test_all_unsettled_reservations_consume_one_cap_and_temporary_pressure_waits",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_concurrency.test_four_rolling_episodes_stratum_barriers_h4_and_canonical_replay",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_concurrency.test_four_signed_clearances_bind_each_logical_slot_before_resumption",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_concurrency.test_hole_before_settled_peers_partial_replay_and_only_missing_key_resubmitted",
+      "exp_03_self_consuming_routes.confirmatory.tests.test_concurrency.test_multiple_holds_drain_before_resume_and_remain_reviewable_after_termination",
       "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_extension_boundaries_keep_overlapping_keys_together_without_recollecting_common",
       "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_markers_move_only_prefixes_and_never_change_physical_identity",
       "exp_03_self_consuming_routes.confirmatory.tests.test_design.test_original_and_repeat_have_independent_mutable_histories_but_identical_bytes",
@@ -300,7 +309,7 @@
       "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[usage.input_tokens_details.cached_tokens-None]",
       "exp_03_self_consuming_routes.confirmatory.tests.test_recovery.test_wrong_served_treatment_cannot_be_replaced_or_released[usage.output_tokens_details-None]"
     ],
-    "passed": 57,
+    "passed": 62,
     "pytest": "9.2.0"
   },
   "validation": {

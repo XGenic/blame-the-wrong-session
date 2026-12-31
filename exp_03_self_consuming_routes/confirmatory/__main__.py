@@ -1,4 +1,4 @@
-"""Study 03 v0.2.1. Offline by default; freeze and spending are separate decisions."""
+"""Study 03 v0.2.2. Offline by default; freeze and spending are separate decisions."""
 
 import argparse
 from contextlib import contextmanager
@@ -115,7 +115,7 @@ def main():
     receipt.add_argument('labels', type=Path)
     receipt.add_argument('--public-key', type=Path, required=True)
     receipt.add_argument('--signature', type=Path, help='detached signature of the prepared JSON')
-    incident = subs.add_parser('incident', help='inspect hold or prepare documentary resolution', allow_abbrev=False)
+    incident = subs.add_parser('incident', help='inspect earliest pending slot or prepare its resolution', allow_abbrev=False)
     resolve = subs.add_parser('reconcile', help='apply a detached signed resolution offline', allow_abbrev=False)
     for sub in (incident, resolve):
         sub.add_argument('--operator-key', required=True, type=Path)
@@ -168,7 +168,7 @@ def main():
         parser.error('exports require distinct, unused paths outside the live ledger and freeze lock')
     try:
         _save(args.output, command(args))
-    except (OSError, sqlite3.Error, ValueError, RuntimeError) as error:
+    except (OSError, sqlite3.Error, ValueError, RuntimeError, ExceptionGroup) as error:
         parser.error(str(error))
 
 

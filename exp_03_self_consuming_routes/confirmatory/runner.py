@@ -38,7 +38,22 @@ def decision(response: dict) -> dict:
     return reply
 
 
+def drive(episode, send: Send):
+    """Run one isolated exchange synchronously for offline policies and replay."""
+    request = next(episode)
+    while True:
+        response = send(*request)
+        try:
+            request = episode.send(response)
+        except StopIteration as done:
+            return done.value
+
+
 def play(world: World, body: dict, key: tuple, send: Send, prefix=()) -> Trace:
+    return drive(exchange(world, body, key, prefix), send)
+
+
+def exchange(world: World, body: dict, key: tuple, prefix=()):
     """Body already contains all input items through the last prefix tool output."""
     turns = list(prefix)
     state = turns[-1].state if turns else sim.State()
@@ -47,7 +62,7 @@ def play(world: World, body: dict, key: tuple, send: Send, prefix=()) -> Trace:
     while True:
         if len(turns) == MAX_CALLS:
             body = {**body, 'tool_choice': 'none'}
-        response = send((*key, len(turns) + 1), body)
+        response = yield (*key, len(turns) + 1), body
         if response.get('model') != body['model']:
             raise ValueError('provider model mismatch')
         raw = decision(response)

@@ -1,24 +1,24 @@
 """Prospective manifest, native execution and independent reconstruction of each phase."""
 
 from collections import Counter
+from contextlib import closing
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 import platform
 
 from ..src.pilot import frozen
-from . import analysis, design, h4
-from .archive import EndOfPhase
+from . import analysis, design, dispatch, h4
 from .contract import encode, priority
-from .runner import play, score
+from .runner import exchange, score
 
 ROOT = Path(__file__).resolve().parent
 LOCK = ROOT / 'CONFIRMATORY.sha256'
-FORMAT = 'routes03-confirm-v2.1'
+FORMAT = 'routes03-confirm-v2.2'
 
 
 def manifest(roster=None):
-    """Build a candidate, not an approval. Hash requests in actual submission order."""
+    """Build a candidate, not an approval. Hash requests in logical admission order."""
     source = {p.relative_to(ROOT.parent).as_posix(): sha256(p.read_bytes()).hexdigest()
               for p in (ROOT.parent / 'CONFIRMATORY_PROTOCOL.md', *sorted(ROOT.glob('*.py')),
                         *sorted((ROOT / 'tests').glob('*.py')))}
@@ -38,6 +38,7 @@ def manifest(roster=None):
     data = {'format': FORMAT, 'pilot': frozen(), 'sources': source, 'schedule': schedule.hexdigest(),
             'fixtures': fixtures.hexdigest(), 'physical_graphs': len(seen),
             'runtime': [platform.python_implementation(), platform.python_version()],
+            'concurrent_episodes': dispatch.WIDTH,
             'episodes': len(design.schedule()), 'bootstrap': analysis.bootstrap_hashes()}
     return {**data, 'candidate': priority('manifest', data).hex()}
 
@@ -52,46 +53,49 @@ def _base(archive, *, recording, traffic=None, partial=False):
     selected = {}
     exclusions = Counter()
     digest = sha256()
-    for cell in design.schedule():
-        world = design.world_for(cell)
-        body = design.request(cell)
-        try:
-            trace = play(world, body, _neutral(cell), archive.send)
-        except EndOfPhase:
-            if not partial:
-                raise
-            return outcomes, [], exclusions, None
-        outcome = score(cell, world, trace)
-        # Replay checks actions, simulator observations, terminal states and derived
-        # fields, not just the provider transcript. No stored score drives behavior.
-        record = encode({'cell': cell, 'neutral': trace.record(), 'outcome': asdict(outcome)})
-        digest.update(record)
-        if recording:
-            continue
-        outcomes.append(outcome)
-        if traffic is not None:
-            traffic.write(record + b'\n')
-        if cell.module == 'core' and cell.seed < 2024:
-            incident, reason = h4.classify(cell, world, trace, body)
-            if incident is not None:
-                key = cell.world, cell.setting
-                if key in selected:
-                    reason = 'later_eligible'
-                else:
-                    selected[key] = incident
-                    reason = 'selected'
-            exclusions[(cell.model + '/' + cell.effort, reason)] += 1
+    cells = design.schedule()
+    jobs = ((design.stratum(c), exchange(design.world_for(c), design.request(c), _neutral(c))) for c in cells)
+    missing = False
+    with closing(archive.episodes(jobs, partial=partial)) as traces:
+        for cell, trace in zip(cells, traces, strict=True):
+            if trace is None:
+                missing = True
+                continue
+            world = design.world_for(cell)
+            outcome = score(cell, world, trace)
+            record = encode({'cell': cell, 'neutral': trace.record(), 'outcome': asdict(outcome)})
+            digest.update(record)
+            if recording:
+                continue
+            outcomes.append(outcome)
+            if traffic is not None:
+                traffic.write(record + b'\n')
+            if cell.module == 'core' and cell.seed < 2024:
+                incident, reason = h4.classify(cell, world, trace, design.request(cell))
+                if incident is not None:
+                    key = cell.world, cell.setting
+                    if key in selected:
+                        reason = 'later_eligible'
+                    else:
+                        selected[key] = incident
+                        reason = 'selected'
+                exclusions[(cell.model + '/' + cell.effort, reason)] += 1
+    if missing:
+        return outcomes, [], exclusions, None
     seal = archive.finish(digest.digest())
     return outcomes, list(selected.values()), exclusions, seal
 
 
-def _incidents(archive, selected, *, recording):
+def _incidents(archive, selected, *, recording, partial=False):
     archive.start('h4', recording=recording)
 
     def prefix(incident):
         return archive.prefix((*_neutral(incident.cell), incident.step))
 
-    records = h4.run(selected, archive.send, prefix)
+    jobs = ((0, branch) for branch in h4.branches(selected, prefix))
+    records = list(archive.episodes(jobs, partial=partial))
+    if None in records:
+        return [], None
     digest = sha256()
     for record in records:
         digest.update(encode(record))
@@ -110,11 +114,7 @@ def execute(archive, *, traffic=None, codes=None, draws=10_000, partial=False):
     if base_seal:
         if archive.writable:
             _incidents(archive, selected, recording=True)
-        try:
-            records, suffix_seal = _incidents(archive, selected, recording=False)
-        except EndOfPhase:
-            if not partial:
-                raise
+        records, suffix_seal = _incidents(archive, selected, recording=False, partial=partial)
     ledger = archive.summary()
     incident_report = (h4.analyze(records, codes=codes, draws=draws) if suffix_seal
                        else {'status': 'INCOMPLETE'})
