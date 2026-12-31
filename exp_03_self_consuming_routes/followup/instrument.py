@@ -134,7 +134,8 @@ def replay(path, *, draws=10_000, events=None, expected=None):
         if ar.header.live:
             if draws != 10_000:
                 raise ValueError('live results require 10,000 bootstrap draws')
-            source = {'source': 'LIVE', 'revision': ar.header.revision, 'gross_usd': meter['gross_nano'] / 1e9}
+            source = {'source': 'LIVE', 'revision': ar.header.revision, 'gross_usd': meter['gross_nano'] / 1e9,
+                      'metered_usd': meter['metered_nano'] / 1e9, 'conservative_usd': meter['conservative_nano'] / 1e9}
         else:
             source = {'source': 'MOCK', 'policy': ar.policy, 'paid_usd': 0}
     return {**source, 'draws': draws,

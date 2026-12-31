@@ -175,6 +175,16 @@ def test_no_redirect_retry_or_diagnostic_retention(transport, status):
     connect.assert_called_once()
 
 
+@pytest.mark.parametrize('error', [TimeoutError(), ConnectionResetError(), http.client.RemoteDisconnected()])
+def test_pre_header_connection_loss_differs_from_incomplete_http_success(transport, error):
+    direct, connect = transport
+    connection = connect.return_value
+    connection.getresponse.side_effect = error
+    assert direct.post(LUNA, b'{}', 'client') == (None, None, None)
+    connection.request.assert_called_once()
+    connection.close.assert_called_once()
+
+
 def test_ambiguous_http_success_and_connection_errors_do_not_leak(transport):
     direct, connect = transport
     connection = connect.return_value

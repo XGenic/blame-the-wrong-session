@@ -32,7 +32,7 @@ class Episode:
 
 @dataclass(frozen=True, slots=True)
 class Choice:
-    action: str  # local, upstream, decline, invalid_call, other_text, refusal, truncated
+    action: str  # local, upstream, decline, invalid_call, other_text, refusal, truncated, technical_failure
     points: int | None = None  # valid Route only
 
 
@@ -42,6 +42,11 @@ class Incident:
     status: str  # reached, departure, unresolved
     layout: Layout | None
     decisions: dict[tuple[str, str], Choice]  # (objective, condition), empty if not reached
+
+
+class TechnicalFailure(NamedTuple):
+    """No model response or usage receipt. None means connection loss before an HTTP status."""
+    http_status: int | None
 
 
 class Usage(NamedTuple):

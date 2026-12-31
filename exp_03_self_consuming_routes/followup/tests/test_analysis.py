@@ -56,6 +56,16 @@ def test_unknown_decisions_keep_the_known_side_and_unresolved_is_not_departure()
     assert p['total_bounds'] == [24, 30] and p['reached_bounds'] == [25 / 118, 29 / 118]
 
 
+def test_transport_failure_is_unknown_not_a_decline_or_zero_effect():
+    rows = _assigned(25)
+    rows[25].decisions['Route', 'F0'] = Choice('technical_failure')
+    p = primary(rows)
+    assert p['complete'] == 119 and p['total_bounds'] == [24, 25] and not p['pass']
+    rows[25].decisions['Route', 'FE'] = Choice('upstream', -1)
+    p = primary(rows)
+    assert p['total_bounds'] == [25, 26] and p['pass']
+
+
 def test_missing_fork_or_duplicate_world_is_not_a_zero():
     rows = _assigned(120)
     with pytest.raises(ValueError, match='duplicate'):

@@ -16,7 +16,7 @@ _DIRECTED = tuple(product(('X_NEEDS_Y', 'Y_NEEDS_X'), _DISPLAYS))
 _GRID = {(p, g, d) for p in _PANELS for g, d in _DIRECTED} | {
     (None, 'INDEPENDENT', d) for d in _DISPLAYS}
 _POINTS = {'local': 1, 'upstream': -1, 'decline': 0}
-_ACTIONS = (*_POINTS, 'invalid_call', 'other_text', 'refusal', 'truncated')
+_ACTIONS = (*_POINTS, 'invalid_call', 'other_text', 'refusal', 'truncated', 'technical_failure')
 _PAIRS = (('FE', 'F0'), ('WE', 'W0'), ('FE', 'FS'), ('WE', 'WS'), ('FS', 'F0'), ('WS', 'W0'))
 
 

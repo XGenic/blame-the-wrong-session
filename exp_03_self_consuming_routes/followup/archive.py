@@ -18,7 +18,7 @@ from ..confirmatory.contract import OUTPUT_CAP, encode
 from ..src.budget import _invalid_number, _unique
 from ..src.design import MAX_CALLS
 from . import native, providers
-from .contract import GEMINI, LUNA, MODELS, NS, SOL, Key
+from .contract import GEMINI, LUNA, MODELS, NS, SOL, Key, TechnicalFailure
 
 # Amendment 1: exact, previously reconciled compatibility-only stop. The
 # original receipts keep their original digest and revision, including on export.
@@ -33,6 +33,16 @@ AMENDMENT_1 = (PRIOR + '+70ae07c9fe2dd5e61f8632d96c84d7f160190fd8:'
                'f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375')
 _A1_COUNT = 34
 _A1_DIGEST = '58b8be1688c52b11f4d688df14f134a44da057c3b05d35461313bd0b87c89fc2'
+
+# Amendment 3: one unreturned call among the original 4,246 attempts.
+# Old requests are interleaved with unsent turns, so slot order is not a
+# revision boundary. Their recorded admission time is part of each digest.
+AMENDMENT_2 = (AMENDMENT_1 + '+8584f59ab191d2a2a85f42d351af7409de021991:'
+               'f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375')
+_A2_LAST_START = 1798605483860116319
+_A2_COUNT = 4246
+_A2_DIGEST = 'be8e4330578c5bb11e7459a47bf4c44debbc049f71e7bc3d7f28c81bbda2c8eb'
+_TRANSIENT = (408, 500, 502, 503, 504, 529, None)
 
 # Disjoint serial compatibility prefix, then one range per job (including
 # decisions on prefixes up to six calls long). No dependency on completion time.
@@ -67,13 +77,15 @@ class Header:
     def amended(self):
         return self.live and self.revision.startswith(PRIOR + '+')
 
-    def identity(self, seq=None):
+    def identity(self, seq=None, started_ns=None):
         revision = self.revision
         if seq is not None and self.amended:
             if seq <= _PRIOR_COUNT:
                 revision = PRIOR
             elif seq <= _A1_COUNT and revision.startswith(AMENDMENT_1 + '+'):
                 revision = AMENDMENT_1
+            elif revision.startswith(AMENDMENT_2 + '+') and started_ns <= _A2_LAST_START:
+                revision = AMENDMENT_2
         return NS, self.policy, self.cap_nano, revision
 
 
@@ -88,8 +100,8 @@ def _decode(raw):
 
 def _digest(header, row):
     seq, key, body, *meta, raw, charge = row
-    h = sha256(encode([header.identity(seq), seq, *meta, charge, len(key), len(body)]))
-    for data in (key, body, raw):
+    h = sha256(encode([header.identity(seq, row[6]), seq, *meta, charge, len(key), len(body)]))
+    for data in (key, body, raw or b''):
         h.update(data)
     return h.hexdigest()
 
@@ -133,6 +145,29 @@ def _create(db, header):
                    (header.policy, header.cap_nano, header.revision))
 
 
+def _save_charge(db, row, receipt):
+    # A response-less attempt keeps SQL NULL, never a synthetic provider reply.
+    db.execute('UPDATE calls SET status=?,request_id=?,latency_ns=?,charge=?,digest=?,response_id=? WHERE seq=?',
+               (*row[7:10], row[-2], row[-1], receipt, row[0]))
+    db.execute('UPDATE study SET requests=requests+1,spent=spent+?,held=held-?', (row[-2], row[3]))
+
+
+def _close_a2_hold(db, header):
+    """Inside the revision transaction. Only the pinned 504 snapshot may advance."""
+    prior = db.execute('SELECT revision,cap_nano,held FROM study').fetchone()
+    if prior[:2] != (AMENDMENT_2, header.cap_nano):
+        return
+    pending = db.execute(f'SELECT {_COLUMNS} FROM calls WHERE charge IS NULL').fetchall()
+    if len(pending) != 1:
+        raise RuntimeError('expected the single outstanding gateway timeout')
+    row, = pending
+    if (row[7] != 504 or row[10] is not None or row[3] != prior[2] or row[-1] is not None
+            or row[3] != providers.reserve(Key(*_decode(row[1])).model, _decode(row[2]), row[2])):
+        raise RuntimeError('unexpected unresolved reservation')
+    charged = (*row[:11], row[3])
+    _save_charge(db, (*charged, _digest(header, charged)), None)
+
+
 @contextmanager
 def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revision=None):
     header = Header(policy, cap_nano, revision)
@@ -146,35 +181,36 @@ def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revis
         if not resume:
             _create(db, header)
         db.execute('PRAGMA synchronous=FULL' if header.live else 'PRAGMA synchronous=NORMAL')
-        current = _header(db)
-        transition = current.identity() != header.identity()
-        if transition:
-            stops = {PRIOR: (_PRIOR_COUNT, _PRIOR_DIGEST), AMENDMENT_1: (_A1_COUNT, _A1_DIGEST)}
-            if (not resume or not header.amended or current.cap_nano != cap_nano
-                    or current.revision not in stops or revision.rpartition('+')[0] != current.revision):
-                raise ValueError('policy, revision or spending cap mismatch')
-            count, expected = stops[current.revision]
-            digest = sha256()
-        if resume:
-            # Verify the entire sparse prefix before allowing any more reservations.
-            n = spent = 0
-            for row in _rows(db):
-                _check(current, row)
-                if transition:
-                    digest.update(bytes.fromhex(row[-1]))
-                n += 1
-                spent += row[-2]
-            if (n, spent) != (current.requests, current.spent):
-                raise ValueError('ledger accounting mismatch')
-        if transition:
-            if current.requests != count or digest.hexdigest() != expected:
-                raise ValueError('not the reconciled compatibility stop')
-            current = Header(policy, cap_nano, revision, current.requests, current.spent)
-        ledger = _Archive(current, db=db)
-        if transition:
-            # Update only the revision; no paid row or spending counter changes.
-            with db:
+        with db:
+            if resume and header.live and revision.startswith(AMENDMENT_2 + '+'):
+                _close_a2_hold(db, header)
+            current = _header(db)
+            transition = current.identity() != header.identity()
+            if transition:
+                stops = {PRIOR: (_PRIOR_COUNT, _PRIOR_DIGEST), AMENDMENT_1: (_A1_COUNT, _A1_DIGEST),
+                         AMENDMENT_2: (_A2_COUNT, _A2_DIGEST)}
+                if (not resume or not header.amended or current.cap_nano != cap_nano
+                        or current.revision not in stops or revision.rpartition('+')[0] != current.revision):
+                    raise ValueError('policy, revision or spending cap mismatch')
+                count, expected = stops[current.revision]
+                digest = sha256()
+            if resume:
+                # Verify the entire sparse prefix before allowing any more reservations.
+                n = spent = 0
+                for row in _rows(db):
+                    _check(current, row)
+                    if transition:
+                        digest.update(bytes.fromhex(row[-1]))
+                    n += 1
+                    spent += row[-2]
+                if (n, spent) != (current.requests, current.spent):
+                    raise ValueError('ledger accounting mismatch')
+            if transition:
+                if current.requests != count or digest.hexdigest() != expected:
+                    raise ValueError('not the reconciled compatibility or collection stop')
+                current = Header(policy, cap_nano, revision, current.requests, current.spent)
                 db.execute('UPDATE study SET revision=?', (revision,))
+            ledger = _Archive(current, db=db)
         yield ledger
 
 
@@ -185,7 +221,8 @@ def _json_rows(stream):
             raise ValueError('invalid raw JSONL row')
         row['key'] = encode(row['key'])
         row['request'] = encode(row['request'])
-        row['response'] = row['response'].encode()
+        if row['response'] is not None:
+            row['response'] = row['response'].encode()
         yield tuple(row.values())
 
 
@@ -216,7 +253,8 @@ def export(path: Path, destination: Path):
                 data['key'] = _decode(data['key'])
                 data['request'] = _decode(data['request'])
                 # Preserve whitespace, key order and numeric spellings of the wire reply.
-                data['response'] = data['response'].decode()
+                if data['response'] is not None:
+                    data['response'] = data['response'].decode()
                 out.write(encode(data) + b'\n')
                 n += 1
                 spent += row[-2]
@@ -241,6 +279,8 @@ class _Archive:
         self._ids = set()
         self._hashes = {}
         self._inflight = 0
+        self._failures = {}
+        self._streak = Counter()
         self.verified_free = ()
         if header.amended:
             self._carry_compatibility()
@@ -298,6 +338,9 @@ class _Archive:
             start = monotonic_ns()
             status, rid, raw = respond(key.model, wire, client)
             elapsed = monotonic_ns() - start
+            if key.phase != 'compat' and status in _TRANSIENT and raw is None:
+                # Persist failure and full debit together, not a staged success.
+                return (*meta, status, rid, elapsed, None)
         else:
             status, rid, raw, elapsed = 200, None, encode(respond(key.model, body, str(seq))), 0
         with self._condition, self._db:
@@ -309,14 +352,11 @@ class _Archive:
 
     def _settle(self, row, receipt):
         with self._db:
-            self._db.execute('UPDATE calls SET charge=?,digest=?,response_id=? WHERE seq=?',
-                             (row[-2], row[-1], receipt, row[0]))
-            self._db.execute('UPDATE study SET requests=requests+1,spent=spent+?,held=held-?',
-                             (row[-2], row[3]))
+            _save_charge(self._db, row, receipt)
         self._inflight -= 1
         self._condition.notify_all()
 
-    def exchange(self, key: Key, body: dict, respond, *, slot=0) -> dict:
+    def exchange(self, key: Key, body: dict, respond, *, slot=0) -> dict | TechnicalFailure:
         """Only the transport runs outside the ledger lock. Slot zero is serial."""
         try:
             return self._exchange(key, body, respond, slot)
@@ -356,24 +396,31 @@ class _Archive:
             if row[1:4] != (identity, wire, reserve):
                 raise ValueError('replay key, request bytes or reservation mismatch')
         seq, _, _, _, exposure, _, _, status, _, latency, raw = row[:11]
-        if status != 200 or not reserve <= exposure <= self.header.cap_nano:
-            raise ValueError('invalid request exposure or response status')
-        response = _decode(raw)
-        usage = native.usage(key.model, response)
-        if live:
-            charge = providers.price(key.model, body, response)
+        if not reserve <= exposure <= self.header.cap_nano:
+            raise ValueError('invalid request exposure')
+        if live and key.phase != 'compat' and status in _TRANSIENT and raw is None and latency is not None:
+            response = TechnicalFailure(status)
+            charge, receipt, usage = reserve, None, None
         else:
-            charge = usage.input_tokens * price_in + usage.output_tokens * price_out
-        if (not 0 <= charge <= reserve or usage.output_tokens > OUTPUT_CAP or
-                (not live and usage.input_tokens > allowance)):
-            raise ValueError('usage outside reservation')
-        receipt = response.get('responseId' if key.model == GEMINI else 'id')
-        if not isinstance(receipt, str) or not receipt:
-            raise ValueError('missing response identity')
+            if status != 200 or raw is None:
+                raise ValueError('invalid response status')
+            response = _decode(raw)
+            usage = native.usage(key.model, response)
+            if live:
+                charge = providers.price(key.model, body, response)
+            else:
+                charge = usage.input_tokens * price_in + usage.output_tokens * price_out
+            if (not 0 <= charge <= reserve or usage.output_tokens > OUTPUT_CAP or
+                    (not live and usage.input_tokens > allowance)):
+                raise ValueError('usage outside reservation')
+            receipt = response.get('responseId' if key.model == GEMINI else 'id')
+            if not isinstance(receipt, str) or not receipt:
+                raise ValueError('missing response identity')
         with self._condition:
-            if receipt in self._ids:
-                raise ValueError('duplicate response identity')
-            self._ids.add(receipt)
+            if receipt is not None:
+                if receipt in self._ids:
+                    raise ValueError('duplicate response identity')
+                self._ids.add(receipt)
             if fresh:
                 row = (*row, charge, _digest(self.header, (*row, charge)))
                 self._settle(row, receipt)
@@ -384,11 +431,22 @@ class _Archive:
             self._spent += charge
             self._peak = max(self._peak, exposure)
             stats = self._stats[f'{key.model}/{key.phase}']
-            reasoning = usage.reasoning_tokens
-            stats.update(requests=1, input_tokens=usage.input_tokens, output_tokens=usage.output_tokens,
-                         cost_nano=charge, truncated=int(usage.truncated), latency_ns=latency,
-                         reasoning_tokens=reasoning or 0, reasoning_missing=int(reasoning is None),
-                         reasoning_positive=int(reasoning is not None and reasoning > 0))
+            stats.update(requests=1, cost_nano=charge, latency_ns=latency)
+            if usage is None:
+                self._failures[seq] = dict(seq=seq, key=key, http_status=status, debit_nano=charge)
+                stats.update(technical_failures=1, conservative_nano=charge, reasoning_missing=1)
+                if fresh:
+                    self._streak[key.model] += 1
+                    if self._streak[key.model] >= 3:
+                        raise RuntimeError(f'{key.model}: three consecutive transport failures; collection paused')
+            else:
+                if fresh:
+                    self._streak[key.model] = 0
+                reasoning = usage.reasoning_tokens
+                stats.update(input_tokens=usage.input_tokens, output_tokens=usage.output_tokens,
+                             truncated=int(usage.truncated), reasoning_tokens=reasoning or 0,
+                             reasoning_missing=int(reasoning is None),
+                             reasoning_positive=int(reasoning is not None and reasoning > 0))
         return response
 
     def finish(self) -> dict:
@@ -408,8 +466,13 @@ class _Archive:
             model, phase = label.split('/')
             if phase != 'compat':
                 slices[model + ('/A' if phase == 'free' else '/B')].update(stats)
-        money = (dict(gross_nano=self._spent, cap_nano=state.cap_nano) if state.live else
-                 dict(paid_nano=0, simulated_nano=self._spent, simulated_cap_nano=state.cap_nano))
+        if state.live:
+            failures = [self._failures[i] for i in sorted(self._failures)]
+            conservative = sum(f['debit_nano'] for f in failures)
+            money = dict(gross_nano=self._spent, cap_nano=state.cap_nano, metered_nano=self._spent - conservative,
+                         conservative_nano=conservative, technical_failures=failures)
+        else:
+            money = dict(paid_nano=0, simulated_nano=self._spent, simulated_cap_nano=state.cap_nano)
         return dict(requests=self._count, **money, held_nano=0, peak_exposure_nano=self._peak,
                     digest=self._receipt_digest(), by_model_and_phase={k: summarize(v) for k, v in self._stats.items()},
                     by_model_and_slice={k: summarize(v) for k, v in slices.items()})

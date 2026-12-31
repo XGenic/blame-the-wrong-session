@@ -55,7 +55,7 @@ class Direct:
             raise ValueError('invalid or reused API credentials')
         return cls(keys)
 
-    def post(self, model: str, wire: bytes, client_id: str) -> tuple[int, str | None, bytes | None]:
+    def post(self, model: str, wire: bytes, client_id: str) -> tuple[int | None, str | None, bytes | None]:
         if model not in _ROUTES or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,256}', client_id):
             raise ValueError('invalid endpoint or client ID')
         host, path, name, header = _ROUTES[model]
@@ -71,8 +71,12 @@ class Direct:
         try:
             conn = http.client.HTTPSConnection(host, timeout=120)
             try:
-                conn.request('POST', path, body=wire, headers=headers)
-                response = conn.getresponse()
+                try:
+                    conn.request('POST', path, body=wire, headers=headers)
+                    response = conn.getresponse()
+                except (TimeoutError, ConnectionResetError):
+                    # No HTTP response. A failure reading a 200 below is different.
+                    return None, None, None
                 rid = response.getheader(header, '')
                 if not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', rid) or key in rid:
                     rid = None

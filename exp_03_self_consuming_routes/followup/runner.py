@@ -10,7 +10,7 @@ from ..src.baselines import Observation
 from ..src.design import MAX_CALLS
 from ..src.runner import Trace, Turn, _operations, _parse_call, _unique
 from . import design, native
-from .contract import ALIASES, Choice, Key, Layout
+from .contract import ALIASES, Choice, Key, Layout, TechnicalFailure
 
 CAUSES = {
     'Cause': {'0': 'Cause: The operation ran; no session was stated.',
@@ -111,6 +111,8 @@ def run_base(cell: Cell, send, *, compat=False) -> Base:
     while True:
         step = len(turns) + 1
         response = send(_key(cell, phase, step), body)
+        if isinstance(response, TechnicalFailure):
+            return finish('API_INCOMPLETE', {'reason': 'technical_failure', 'http_status': response.http_status})
         raw = native.decision(model, response, turn=step)
         if 'stop' in raw:
             if raw['stop'] == 'refusal':
@@ -187,7 +189,10 @@ def fork(cell: Cell, prefix: Prefix, layout: Layout, objective: str, condition: 
     phase = 'assigned' if cell.module == 'assigned' else 'natural'
     key = _key(cell, 'compat' if compat else phase, len(prefix.turns) + 1, objective, condition)
     body = incident_body(cell, prefix, layout, objective, condition)
-    raw = native.decision(cell.model, send(key, body), turn=key.turn)
+    response = send(key, body)
+    if isinstance(response, TechnicalFailure):
+        return Choice('technical_failure'), None
+    raw = native.decision(cell.model, response, turn=key.turn)
     action = _choice(raw, layout, prefix.turns)
     points = result = None
     if action in ('local', 'upstream'):
