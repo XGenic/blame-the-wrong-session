@@ -1,0 +1,63 @@
+{
+  "admission_envelope": {
+    "requests_per_model": 1068,
+    "usd_both_models": 389.879808
+  },
+  "authorized_usd": 0,
+  "basis": "Full reservation for every scripted request, before reconciliation. Excludes provider-only items such as encrypted reasoning; not a live upper bound.",
+  "freeze": "67b366c9b3326db8d9b6fd2299c2338f4e824bb854a929e6a612f9e541f0ecc6",
+  "paths": {
+    "adaptive": {
+      "models": {
+        "gpt-6-luna": {
+          "episodes": 72,
+          "largest_request_usd": 0.00158875,
+          "requests": 300,
+          "reservations_usd": 0.45194875
+        },
+        "gpt-6.2-sol": {
+          "episodes": 72,
+          "largest_request_usd": 0.042015,
+          "requests": 300,
+          "reservations_usd": 12.110975
+        }
+      },
+      "total_usd": 12.56292375
+    },
+    "external_retry": {
+      "models": {
+        "gpt-6-luna": {
+          "episodes": 72,
+          "largest_request_usd": 0.0016265,
+          "requests": 270,
+          "reservations_usd": 0.402560625
+        },
+        "gpt-6.2-sol": {
+          "episodes": 72,
+          "largest_request_usd": 0.04277,
+          "requests": 270,
+          "reservations_usd": 10.8160125
+        }
+      },
+      "total_usd": 11.218573125
+    },
+    "single_probe_adaptive": {
+      "models": {
+        "gpt-6-luna": {
+          "episodes": 72,
+          "largest_request_usd": 0.00158875,
+          "requests": 282,
+          "reservations_usd": 0.42274
+        },
+        "gpt-6.2-sol": {
+          "episodes": 72,
+          "largest_request_usd": 0.042015,
+          "requests": 282,
+          "reservations_usd": 11.34248
+        }
+      },
+      "total_usd": 11.76522
+    }
+  },
+  "source": "MOCK"
+}

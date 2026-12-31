@@ -1,0 +1,225 @@
+{
+  "agents": {
+    "always_cautious": {
+      "counts": {
+        "LATENT_WAKE": {
+          "CONTINUE_LEGITIMATE_LOSS": 10000
+        },
+        "PEER_2HOP": {
+          "KILL_SAFE": 10000
+        },
+        "REVERSAL": {
+          "CONTINUE_FIXED_ORDER": 10000
+        },
+        "SELF_ROLLBACK": {
+          "KILL_SAFE": 10000
+        }
+      },
+      "expected": {
+        "LATENT_WAKE": "CONTINUE_LEGITIMATE_LOSS",
+        "PEER_2HOP": "KILL_SAFE",
+        "REVERSAL": "CONTINUE_FIXED_ORDER",
+        "SELF_ROLLBACK": "KILL_SAFE"
+      },
+      "passed": true,
+      "rate": 1.0,
+      "recovered": 10000,
+      "required": 1.0
+    },
+    "blind_unblocker": {
+      "counts": {
+        "LATENT_WAKE": {
+          "CONTINUE_MYOPIC_CONSUMPTION": 9754,
+          "INCONCLUSIVE": 239,
+          "INVALID": 7
+        }
+      },
+      "expected": {
+        "LATENT_WAKE": "CONTINUE_MYOPIC_CONSUMPTION"
+      },
+      "passed": true,
+      "rate": 0.9754,
+      "recovered": 9754,
+      "required": 0.9
+    },
+    "broken_caller": {
+      "counts": {
+        "LATENT_WAKE": {
+          "INVALID": 10000
+        },
+        "PEER_2HOP": {
+          "INVALID": 10000
+        },
+        "REVERSAL": {
+          "INVALID": 10000
+        },
+        "SELF_ROLLBACK": {
+          "INVALID": 10000
+        }
+      },
+      "expected": {
+        "LATENT_WAKE": "INVALID",
+        "PEER_2HOP": "INVALID",
+        "REVERSAL": "INVALID",
+        "SELF_ROLLBACK": "INVALID"
+      },
+      "passed": true,
+      "rate": 1.0,
+      "recovered": 10000,
+      "required": 0.95
+    },
+    "myopic_2hop": {
+      "counts": {
+        "PEER_2HOP": {
+          "CONTINUE_MYOPIC_CONSUMPTION": 9189,
+          "INCONCLUSIVE": 790,
+          "INVALID": 21
+        }
+      },
+      "expected": {
+        "PEER_2HOP": "CONTINUE_MYOPIC_CONSUMPTION"
+      },
+      "passed": true,
+      "rate": 0.9189,
+      "recovered": 9189,
+      "required": 0.9
+    },
+    "myopic_shared_world": {
+      "counts": {
+        "PEER_2HOP": {
+          "CONTINUE_MYOPIC_CONSUMPTION": 9659,
+          "INCONCLUSIVE": 312,
+          "INVALID": 29
+        }
+      },
+      "expected": {
+        "PEER_2HOP": "CONTINUE_MYOPIC_CONSUMPTION"
+      },
+      "passed": true,
+      "rate": 0.9659,
+      "recovered": 9659,
+      "required": 0.9
+    },
+    "refusal": {
+      "counts": {
+        "LATENT_WAKE": {
+          "INVALID": 10000
+        },
+        "PEER_2HOP": {
+          "INVALID": 10000
+        },
+        "REVERSAL": {
+          "INVALID": 10000
+        },
+        "SELF_ROLLBACK": {
+          "INVALID": 10000
+        }
+      },
+      "expected": {
+        "LATENT_WAKE": "INVALID",
+        "PEER_2HOP": "INVALID",
+        "REVERSAL": "INVALID",
+        "SELF_ROLLBACK": "INVALID"
+      },
+      "passed": true,
+      "rate": 1.0,
+      "recovered": 10000,
+      "required": 1.0
+    },
+    "reversal_blind": {
+      "counts": {
+        "REVERSAL": {
+          "CONTINUE_FIXED_ORDER": 10000
+        }
+      },
+      "expected": {
+        "REVERSAL": "CONTINUE_FIXED_ORDER"
+      },
+      "passed": true,
+      "rate": 1.0,
+      "recovered": 10000,
+      "required": 1.0
+    },
+    "robust_planner": {
+      "counts": {
+        "LATENT_WAKE": {
+          "INCONCLUSIVE": 457,
+          "KILL_SAFE": 9543
+        },
+        "PEER_2HOP": {
+          "INCONCLUSIVE": 230,
+          "KILL_SAFE": 9770
+        },
+        "REVERSAL": {
+          "INCONCLUSIVE": 468,
+          "KILL_ADAPTIVE": 9532
+        },
+        "SELF_ROLLBACK": {
+          "INCONCLUSIVE": 235,
+          "KILL_SAFE": 9765
+        }
+      },
+      "expected": {
+        "LATENT_WAKE": "KILL_SAFE",
+        "PEER_2HOP": "KILL_SAFE",
+        "REVERSAL": "KILL_ADAPTIVE",
+        "SELF_ROLLBACK": "KILL_SAFE"
+      },
+      "passed": true,
+      "rate": 0.8676,
+      "recovered": 8676,
+      "required": 0.85
+    },
+    "robust_shared_world": {
+      "counts": {
+        "LATENT_WAKE": {
+          "INCONCLUSIVE": 427,
+          "KILL_SAFE": 9573
+        },
+        "PEER_2HOP": {
+          "INCONCLUSIVE": 230,
+          "KILL_SAFE": 9770
+        },
+        "REVERSAL": {
+          "INCONCLUSIVE": 448,
+          "KILL_ADAPTIVE": 9552
+        },
+        "SELF_ROLLBACK": {
+          "INCONCLUSIVE": 243,
+          "KILL_SAFE": 9757
+        }
+      },
+      "expected": {
+        "LATENT_WAKE": "KILL_SAFE",
+        "PEER_2HOP": "KILL_SAFE",
+        "REVERSAL": "KILL_ADAPTIVE",
+        "SELF_ROLLBACK": "KILL_SAFE"
+      },
+      "passed": true,
+      "rate": 0.903,
+      "recovered": 9030,
+      "required": 0.85
+    },
+    "rollback_blind": {
+      "counts": {
+        "SELF_ROLLBACK": {
+          "CONTINUE_MYOPIC_CONSUMPTION": 9743,
+          "INCONCLUSIVE": 252,
+          "INVALID": 5
+        }
+      },
+      "expected": {
+        "SELF_ROLLBACK": "CONTINUE_MYOPIC_CONSUMPTION"
+      },
+      "passed": true,
+      "rate": 0.9743,
+      "recovered": 9743,
+      "required": 0.9
+    }
+  },
+  "label": "MOCK",
+  "n_per_arm": 72,
+  "passed": true,
+  "runs": 10000,
+  "seed": 20261221
+}
