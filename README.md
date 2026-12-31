@@ -58,6 +58,6 @@ For the earlier collections use the [ordering audit](exp_03_self_consuming_route
 
 ## Origin
 
-This is the standalone export of December Study 03 from `XGenic/old-studies-exploration`, through source commit `314046a6fc10a7258ed9e131ba4088be6cc4f356`. The [original handoff](12-20%20Search/03_self_consuming_routes_destructive_reachability.md) records the initial proposal, not the final decision rules. The protocols and their amendments govern the results.
+This study originated in [XGenic/old-studies-exploration](https://github.com/XGenic/old-studies-exploration/tree/314046a6fc10a7258ed9e131ba4088be6cc4f356). The [original handoff](https://github.com/XGenic/old-studies-exploration/blob/314046a6fc10a7258ed9e131ba4088be6cc4f356/12-20%20Search/03_self_consuming_routes_destructive_reachability.md) stays in that archive. The pilot and confirmatory protocols retain their original relative links because replay checks their exact bytes. The protocols and their amendments govern the results.
 
 The ten imported study snapshots have new Git IDs because unrelated history is omitted. Each import records its original `Source-commit` and `Source-author-date`. The hashes in protocols, ledgers and the manuscript refer to that original history, not to the import dates. The export does not provide an independent timestamp for the original freezes.
