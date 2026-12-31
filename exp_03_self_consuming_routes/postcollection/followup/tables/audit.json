@@ -1,0 +1,1772 @@
+{
+  "bootstrap": {
+    "domains": [
+      "IAM",
+      "NET",
+      "FS"
+    ],
+    "draws": 10000,
+    "seed": 20261229
+  },
+  "confirmed": false,
+  "events": {
+    "assigned/Route": 2880,
+    "assigned/Verify": 2880,
+    "assigned/base": 480,
+    "free/Read": 392,
+    "free/Route": 588,
+    "free/Verify": 588,
+    "free/base": 2688
+  },
+  "events_sha256": "b485421d3f86f314a8cf0388423a130ac531ab40857a99141fe2390f4851da80",
+  "ledger": {
+    "by_slice": {
+      "claude-haiku-5-5/A": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 760715300,
+        "input_tokens": 5735428,
+        "latency_ns": 3770203653736,
+        "metered_nano": 760715300,
+        "output_tokens": 374345,
+        "reasoning_positive": 1573,
+        "reasoning_tokens": 140330,
+        "request_headers": 3253,
+        "requests": 3253
+      },
+      "claude-haiku-5-5/B": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 767210200,
+        "input_tokens": 3203467,
+        "latency_ns": 5571779756577,
+        "metered_nano": 767210200,
+        "output_tokens": 893727,
+        "reasoning_positive": 2221,
+        "reasoning_tokens": 820260,
+        "request_headers": 2384,
+        "requests": 2384
+      },
+      "claude-haiku-5-5/compat": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 1413100,
+        "input_tokens": 7581,
+        "latency_ns": 8874912761,
+        "metered_nano": 1413100,
+        "output_tokens": 1310,
+        "reasoning_positive": 3,
+        "reasoning_tokens": 959,
+        "request_headers": 7,
+        "requests": 7
+      },
+      "gemini-helium/A": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "conservative_nano": 26137500,
+        "cost_nano": 10527193500,
+        "input_tokens": 4790974,
+        "latency_ns": 5633877734958,
+        "metered_nano": 10501056000,
+        "output_tokens": 441946,
+        "reasoning_missing": 1,
+        "reasoning_positive": 4122,
+        "reasoning_tokens": 303520,
+        "request_headers": 0,
+        "requests": 4123
+      },
+      "gemini-helium/B": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 6997228500,
+        "input_tokens": 887199,
+        "latency_ns": 4269602759633,
+        "metered_nano": 6997228500,
+        "output_tokens": 755524,
+        "reasoning_positive": 1680,
+        "reasoning_tokens": 730223,
+        "request_headers": 0,
+        "requests": 1680
+      },
+      "gemini-helium/compat": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 28008000,
+        "input_tokens": 9657,
+        "latency_ns": 16381038665,
+        "metered_nano": 28008000,
+        "output_tokens": 1803,
+        "reasoning_positive": 11,
+        "reasoning_tokens": 1470,
+        "request_headers": 0,
+        "requests": 11
+      },
+      "gpt-6-luna/A": {
+        "cache_hits": 24843,
+        "cache_writes": 45349,
+        "conservative_nano": 3017875,
+        "cost_nano": 230882830,
+        "input_tokens": 1638351,
+        "latency_ns": 2914531468569,
+        "metered_nano": 227864955,
+        "output_tokens": 130264,
+        "reasoning_missing": 1,
+        "reasoning_positive": 1655,
+        "reasoning_tokens": 63146,
+        "request_headers": 2609,
+        "requests": 2610
+      },
+      "gpt-6-luna/B": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 319252400,
+        "input_tokens": 1553294,
+        "latency_ns": 3912076311781,
+        "metered_nano": 319252400,
+        "output_tokens": 327846,
+        "reasoning_positive": 2241,
+        "reasoning_tokens": 285312,
+        "request_headers": 2416,
+        "requests": 2416
+      },
+      "gpt-6-luna/compat": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 884100,
+        "input_tokens": 4886,
+        "latency_ns": 14040564215,
+        "metered_nano": 884100,
+        "output_tokens": 791,
+        "reasoning_positive": 8,
+        "reasoning_tokens": 551,
+        "request_headers": 11,
+        "requests": 11
+      },
+      "gpt-6.2-sol/A": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 6580550000,
+        "input_tokens": 2825665,
+        "latency_ns": 4345050015548,
+        "metered_nano": 6580550000,
+        "output_tokens": 92922,
+        "reasoning_positive": 6,
+        "reasoning_tokens": 120,
+        "request_headers": 3816,
+        "requests": 3816
+      },
+      "gpt-6.2-sol/B": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 2757620000,
+        "input_tokens": 1065380,
+        "latency_ns": 2360459895719,
+        "metered_nano": 2757620000,
+        "output_tokens": 62686,
+        "reasoning_positive": 431,
+        "reasoning_tokens": 33450,
+        "request_headers": 1808,
+        "requests": 1808
+      },
+      "gpt-6.2-sol/compat": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 10130000,
+        "input_tokens": 3890,
+        "latency_ns": 12296613202,
+        "metered_nano": 10130000,
+        "output_tokens": 235,
+        "reasoning_positive": 1,
+        "reasoning_tokens": 29,
+        "request_headers": 9,
+        "requests": 9
+      }
+    },
+    "decision_usage": {
+      "claude-haiku-5-5/assigned/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 52977700,
+        "input_tokens": 141247,
+        "latency_ns": 428849373640,
+        "metered_nano": 52977700,
+        "output_tokens": 77706,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 73733,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 40406200,
+        "input_tokens": 141067,
+        "latency_ns": 301715786212,
+        "metered_nano": 40406200,
+        "output_tokens": 52599,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 49637,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 42243200,
+        "input_tokens": 141067,
+        "latency_ns": 326850334166,
+        "metered_nano": 42243200,
+        "output_tokens": 56273,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 53291,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 58782200,
+        "input_tokens": 136227,
+        "latency_ns": 486865751993,
+        "metered_nano": 58782200,
+        "output_tokens": 90319,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 85328,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 38007200,
+        "input_tokens": 136047,
+        "latency_ns": 283284518424,
+        "metered_nano": 38007200,
+        "output_tokens": 48805,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 45367,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 42983200,
+        "input_tokens": 136047,
+        "latency_ns": 331612112235,
+        "metered_nano": 42983200,
+        "output_tokens": 58757,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 55180,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 35375700,
+        "input_tokens": 137287,
+        "latency_ns": 265627385533,
+        "metered_nano": 35375700,
+        "output_tokens": 43294,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 40023,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 28393700,
+        "input_tokens": 137107,
+        "latency_ns": 195545117477,
+        "metered_nano": 28393700,
+        "output_tokens": 29366,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 25936,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 30561700,
+        "input_tokens": 137107,
+        "latency_ns": 216521116369,
+        "metered_nano": 30561700,
+        "output_tokens": 33702,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 30506,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 31391700,
+        "input_tokens": 132267,
+        "latency_ns": 236831168690,
+        "metered_nano": 31391700,
+        "output_tokens": 36330,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 32844,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 27297700,
+        "input_tokens": 132087,
+        "latency_ns": 193624247739,
+        "metered_nano": 27297700,
+        "output_tokens": 28178,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 24712,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/assigned/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 27993200,
+        "input_tokens": 132087,
+        "latency_ns": 196078064975,
+        "metered_nano": 27993200,
+        "output_tokens": 29569,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 26357,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "claude-haiku-5-5/natural/Read/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 20281700,
+        "input_tokens": 89387,
+        "latency_ns": 139280931260,
+        "metered_nano": 20281700,
+        "output_tokens": 22686,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 21586,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Read/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16991100,
+        "input_tokens": 89321,
+        "latency_ns": 106254185292,
+        "metered_nano": 16991100,
+        "output_tokens": 16118,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 15018,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Read/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16453900,
+        "input_tokens": 87544,
+        "latency_ns": 106840606185,
+        "metered_nano": 16453900,
+        "output_tokens": 15399,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 14220,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Read/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 14266300,
+        "input_tokens": 87478,
+        "latency_ns": 83572939822,
+        "metered_nano": 14266300,
+        "output_tokens": 11037,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 9937,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 23058500,
+        "input_tokens": 91675,
+        "latency_ns": 163540339993,
+        "metered_nano": 23058500,
+        "output_tokens": 27782,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 26532,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 19256400,
+        "input_tokens": 91609,
+        "latency_ns": 132639795677,
+        "metered_nano": 19256400,
+        "output_tokens": 20191,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 19080,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 19222400,
+        "input_tokens": 91609,
+        "latency_ns": 131182476746,
+        "metered_nano": 19222400,
+        "output_tokens": 20123,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 19023,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 25013200,
+        "input_tokens": 89832,
+        "latency_ns": 187418515143,
+        "metered_nano": 25013200,
+        "output_tokens": 32060,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 30794,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 18523100,
+        "input_tokens": 89766,
+        "latency_ns": 125209823535,
+        "metered_nano": 18523100,
+        "output_tokens": 19093,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 17993,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 19587600,
+        "input_tokens": 89766,
+        "latency_ns": 141482365834,
+        "metered_nano": 19587600,
+        "output_tokens": 21222,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 20122,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 18426300,
+        "input_tokens": 90223,
+        "latency_ns": 128351955993,
+        "metered_nano": 18426300,
+        "output_tokens": 18808,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 17708,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 15737200,
+        "input_tokens": 90157,
+        "latency_ns": 94321863229,
+        "metered_nano": 15737200,
+        "output_tokens": 13443,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 12343,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16424700,
+        "input_tokens": 90157,
+        "latency_ns": 103664689825,
+        "metered_nano": 16424700,
+        "output_tokens": 14818,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 13718,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 15716000,
+        "input_tokens": 88380,
+        "latency_ns": 97309691752,
+        "metered_nano": 15716000,
+        "output_tokens": 13756,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 12656,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 14464900,
+        "input_tokens": 88314,
+        "latency_ns": 83198196261,
+        "metered_nano": 14464900,
+        "output_tokens": 11267,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 10127,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "claude-haiku-5-5/natural/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 15282900,
+        "input_tokens": 88314,
+        "latency_ns": 91564309376,
+        "metered_nano": 15282900,
+        "output_tokens": 12903,
+        "reasoning_positive": 44,
+        "reasoning_tokens": 11803,
+        "request_headers": 44,
+        "requests": 44
+      },
+      "gemini-helium/assigned/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 593962500,
+        "input_tokens": 72545,
+        "latency_ns": 341084024661,
+        "metered_nano": 593962500,
+        "output_tokens": 64686,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 63013,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 760027500,
+        "input_tokens": 72425,
+        "latency_ns": 432652198585,
+        "metered_nano": 760027500,
+        "output_tokens": 86852,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 85181,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 414112500,
+        "input_tokens": 72425,
+        "latency_ns": 259749507533,
+        "metered_nano": 414112500,
+        "output_tokens": 40730,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 39056,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 851811000,
+        "input_tokens": 68299,
+        "latency_ns": 475509622107,
+        "metered_nano": 851811000,
+        "output_tokens": 99915,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 99537,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 440893500,
+        "input_tokens": 68179,
+        "latency_ns": 272457275131,
+        "metered_nano": 440893500,
+        "output_tokens": 45150,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 43480,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 369486000,
+        "input_tokens": 68179,
+        "latency_ns": 249446515601,
+        "metered_nano": 369486000,
+        "output_tokens": 35629,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 33955,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 532987500,
+        "input_tokens": 70265,
+        "latency_ns": 298317396511,
+        "metered_nano": 532987500,
+        "output_tokens": 57012,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 55339,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 577042500,
+        "input_tokens": 70145,
+        "latency_ns": 314150141846,
+        "metered_nano": 577042500,
+        "output_tokens": 62910,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 61236,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 489307500,
+        "input_tokens": 70145,
+        "latency_ns": 290736940652,
+        "metered_nano": 489307500,
+        "output_tokens": 51212,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 49542,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 572601000,
+        "input_tokens": 66019,
+        "latency_ns": 335625332279,
+        "metered_nano": 572601000,
+        "output_tokens": 63143,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 61475,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 735636000,
+        "input_tokens": 65899,
+        "latency_ns": 423705959676,
+        "metered_nano": 735636000,
+        "output_tokens": 84905,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 83231,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gemini-helium/assigned/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 422031000,
+        "input_tokens": 65899,
+        "latency_ns": 268311636094,
+        "metered_nano": 422031000,
+        "output_tokens": 43091,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 41421,
+        "request_headers": 0,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 15006800,
+        "input_tokens": 73823,
+        "latency_ns": 176595329329,
+        "metered_nano": 15006800,
+        "output_tokens": 15249,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 13209,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 17006300,
+        "input_tokens": 73703,
+        "latency_ns": 204699257169,
+        "metered_nano": 17006300,
+        "output_tokens": 19272,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 17232,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 11684300,
+        "input_tokens": 73703,
+        "latency_ns": 137177243380,
+        "metered_nano": 11684300,
+        "output_tokens": 8628,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 6588,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 24757600,
+        "input_tokens": 70566,
+        "latency_ns": 300402943113,
+        "metered_nano": 24757600,
+        "output_tokens": 35402,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 33470,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 13105600,
+        "input_tokens": 70446,
+        "latency_ns": 163811337578,
+        "metered_nano": 13105600,
+        "output_tokens": 12122,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 10082,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 12009600,
+        "input_tokens": 70446,
+        "latency_ns": 143044557310,
+        "metered_nano": 12009600,
+        "output_tokens": 9930,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 7890,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 18590800,
+        "input_tokens": 71303,
+        "latency_ns": 237078479055,
+        "metered_nano": 18590800,
+        "output_tokens": 22921,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 20881,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16342800,
+        "input_tokens": 71183,
+        "latency_ns": 202240143996,
+        "metered_nano": 16342800,
+        "output_tokens": 18449,
+        "reasoning_positive": 118,
+        "reasoning_tokens": 16413,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 12677800,
+        "input_tokens": 71183,
+        "latency_ns": 149822563044,
+        "metered_nano": 12677800,
+        "output_tokens": 11119,
+        "reasoning_positive": 119,
+        "reasoning_tokens": 9081,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 23887600,
+        "input_tokens": 68046,
+        "latency_ns": 306950601997,
+        "metered_nano": 23887600,
+        "output_tokens": 34166,
+        "reasoning_positive": 120,
+        "reasoning_tokens": 32126,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 13762100,
+        "input_tokens": 67926,
+        "latency_ns": 171866184245,
+        "metered_nano": 13762100,
+        "output_tokens": 13939,
+        "reasoning_positive": 119,
+        "reasoning_tokens": 11901,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/assigned/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 13109600,
+        "input_tokens": 67926,
+        "latency_ns": 170405947391,
+        "metered_nano": 13109600,
+        "output_tokens": 12634,
+        "reasoning_positive": 119,
+        "reasoning_tokens": 10596,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6-luna/natural/Read/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 7474000,
+        "input_tokens": 40385,
+        "latency_ns": 89632549598,
+        "metered_nano": 7474000,
+        "output_tokens": 6871,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 6089,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Read/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 8081400,
+        "input_tokens": 40339,
+        "latency_ns": 92881314395,
+        "metered_nano": 8081400,
+        "output_tokens": 8095,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 7313,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Read/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 9145700,
+        "input_tokens": 39147,
+        "latency_ns": 113678811555,
+        "metered_nano": 9145700,
+        "output_tokens": 10462,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 9680,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Read/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 7704100,
+        "input_tokens": 39101,
+        "latency_ns": 92507892934,
+        "metered_nano": 7704100,
+        "output_tokens": 7588,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 6806,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 6523200,
+        "input_tokens": 42087,
+        "latency_ns": 72313770862,
+        "metered_nano": 6523200,
+        "output_tokens": 4629,
+        "reasoning_positive": 45,
+        "reasoning_tokens": 3849,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 8097100,
+        "input_tokens": 42041,
+        "latency_ns": 93345505320,
+        "metered_nano": 8097100,
+        "output_tokens": 7786,
+        "reasoning_positive": 45,
+        "reasoning_tokens": 7006,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 5966600,
+        "input_tokens": 42041,
+        "latency_ns": 58581800857,
+        "metered_nano": 5966600,
+        "output_tokens": 3525,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 2743,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 8171900,
+        "input_tokens": 40849,
+        "latency_ns": 91610651012,
+        "metered_nano": 8171900,
+        "output_tokens": 8174,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 7392,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 7320300,
+        "input_tokens": 40803,
+        "latency_ns": 89073084665,
+        "metered_nano": 7320300,
+        "output_tokens": 6480,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 5698,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 6091800,
+        "input_tokens": 40803,
+        "latency_ns": 66326784475,
+        "metered_nano": 6091800,
+        "output_tokens": 4023,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 3241,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 7375100,
+        "input_tokens": 41121,
+        "latency_ns": 78347947226,
+        "metered_nano": 7375100,
+        "output_tokens": 6526,
+        "reasoning_positive": 45,
+        "reasoning_tokens": 5746,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 7911000,
+        "input_tokens": 41075,
+        "latency_ns": 87818261913,
+        "metered_nano": 7911000,
+        "output_tokens": 7607,
+        "reasoning_positive": 45,
+        "reasoning_tokens": 6827,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 6399500,
+        "input_tokens": 41075,
+        "latency_ns": 71419385093,
+        "metered_nano": 6399500,
+        "output_tokens": 4584,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 3802,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 9104300,
+        "input_tokens": 39883,
+        "latency_ns": 106285233658,
+        "metered_nano": 9104300,
+        "output_tokens": 10232,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 9450,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 7067700,
+        "input_tokens": 39837,
+        "latency_ns": 84956054034,
+        "metered_nano": 7067700,
+        "output_tokens": 6168,
+        "reasoning_positive": 46,
+        "reasoning_tokens": 5386,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6-luna/natural/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 6338200,
+        "input_tokens": 39837,
+        "latency_ns": 67711175232,
+        "metered_nano": 6338200,
+        "output_tokens": 4709,
+        "reasoning_positive": 45,
+        "reasoning_tokens": 3929,
+        "request_headers": 46,
+        "requests": 46
+      },
+      "gpt-6.2-sol/assigned/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 172542000,
+        "input_tokens": 77126,
+        "latency_ns": 127933520274,
+        "metered_nano": 172542000,
+        "output_tokens": 1829,
+        "reasoning_positive": 2,
+        "reasoning_tokens": 25,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 239152000,
+        "input_tokens": 77006,
+        "latency_ns": 218533862904,
+        "metered_nano": 239152000,
+        "output_tokens": 8514,
+        "reasoning_positive": 112,
+        "reasoning_tokens": 6490,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 172012000,
+        "input_tokens": 77006,
+        "latency_ns": 121839007890,
+        "metered_nano": 172012000,
+        "output_tokens": 1800,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 274180000,
+        "input_tokens": 73850,
+        "latency_ns": 277819424031,
+        "metered_nano": 274180000,
+        "output_tokens": 12648,
+        "reasoning_positive": 118,
+        "reasoning_tokens": 11179,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 249180000,
+        "input_tokens": 73730,
+        "latency_ns": 242413425145,
+        "metered_nano": 249180000,
+        "output_tokens": 10172,
+        "reasoning_positive": 47,
+        "reasoning_tokens": 8341,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 169250000,
+        "input_tokens": 73730,
+        "latency_ns": 124366993796,
+        "metered_nano": 169250000,
+        "output_tokens": 2179,
+        "reasoning_positive": 6,
+        "reasoning_tokens": 376,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 167332000,
+        "input_tokens": 74606,
+        "latency_ns": 128557501968,
+        "metered_nano": 167332000,
+        "output_tokens": 1812,
+        "reasoning_positive": 1,
+        "reasoning_tokens": 10,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 181852000,
+        "input_tokens": 74486,
+        "latency_ns": 142823557438,
+        "metered_nano": 181852000,
+        "output_tokens": 3288,
+        "reasoning_positive": 25,
+        "reasoning_tokens": 1438,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 167162000,
+        "input_tokens": 74486,
+        "latency_ns": 129176204292,
+        "metered_nano": 167162000,
+        "output_tokens": 1819,
+        "reasoning_positive": 1,
+        "reasoning_tokens": 17,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 170870000,
+        "input_tokens": 71330,
+        "latency_ns": 136449280841,
+        "metered_nano": 170870000,
+        "output_tokens": 2821,
+        "reasoning_positive": 47,
+        "reasoning_tokens": 927,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 185980000,
+        "input_tokens": 71210,
+        "latency_ns": 163038401217,
+        "metered_nano": 185980000,
+        "output_tokens": 4356,
+        "reasoning_positive": 36,
+        "reasoning_tokens": 2484,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/assigned/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 160900000,
+        "input_tokens": 71210,
+        "latency_ns": 133962957657,
+        "metered_nano": 160900000,
+        "output_tokens": 1848,
+        "reasoning_positive": 3,
+        "reasoning_tokens": 42,
+        "request_headers": 120,
+        "requests": 120
+      },
+      "gpt-6.2-sol/natural/Read/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16312000,
+        "input_tokens": 7556,
+        "latency_ns": 7759274507,
+        "metered_nano": 16312000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Read/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 19236000,
+        "input_tokens": 7548,
+        "latency_ns": 11441950726,
+        "metered_nano": 19236000,
+        "output_tokens": 414,
+        "reasoning_positive": 7,
+        "reasoning_tokens": 280,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Read/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16288000,
+        "input_tokens": 7339,
+        "latency_ns": 8317930828,
+        "metered_nano": 16288000,
+        "output_tokens": 161,
+        "reasoning_positive": 1,
+        "reasoning_tokens": 39,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Read/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16622000,
+        "input_tokens": 7331,
+        "latency_ns": 8950678967,
+        "metered_nano": 16622000,
+        "output_tokens": 196,
+        "reasoning_positive": 3,
+        "reasoning_tokens": 70,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Route/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16904000,
+        "input_tokens": 7852,
+        "latency_ns": 7644195857,
+        "metered_nano": 16904000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Route/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 20838000,
+        "input_tokens": 7844,
+        "latency_ns": 12710912600,
+        "metered_nano": 20838000,
+        "output_tokens": 515,
+        "reasoning_positive": 6,
+        "reasoning_tokens": 383,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Route/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16888000,
+        "input_tokens": 7844,
+        "latency_ns": 8654144962,
+        "metered_nano": 16888000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Route/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 19720000,
+        "input_tokens": 7635,
+        "latency_ns": 11889857420,
+        "metered_nano": 19720000,
+        "output_tokens": 445,
+        "reasoning_positive": 6,
+        "reasoning_tokens": 340,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Route/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 24614000,
+        "input_tokens": 7627,
+        "latency_ns": 19234323306,
+        "metered_nano": 24614000,
+        "output_tokens": 936,
+        "reasoning_positive": 5,
+        "reasoning_tokens": 806,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Route/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16454000,
+        "input_tokens": 7627,
+        "latency_ns": 9859700652,
+        "metered_nano": 16454000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Verify/F0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16568000,
+        "input_tokens": 7684,
+        "latency_ns": 7955691916,
+        "metered_nano": 16568000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Verify/FE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 17702000,
+        "input_tokens": 7676,
+        "latency_ns": 9234634422,
+        "metered_nano": 17702000,
+        "output_tokens": 235,
+        "reasoning_positive": 3,
+        "reasoning_tokens": 109,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Verify/FS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16552000,
+        "input_tokens": 7676,
+        "latency_ns": 7734887610,
+        "metered_nano": 16552000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Verify/W0": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16134000,
+        "input_tokens": 7467,
+        "latency_ns": 7799920868,
+        "metered_nano": 16134000,
+        "output_tokens": 120,
+        "reasoning_positive": 0,
+        "reasoning_tokens": 0,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Verify/WE": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16918000,
+        "input_tokens": 7459,
+        "latency_ns": 9886052981,
+        "metered_nano": 16918000,
+        "output_tokens": 200,
+        "reasoning_positive": 1,
+        "reasoning_tokens": 78,
+        "request_headers": 8,
+        "requests": 8
+      },
+      "gpt-6.2-sol/natural/Verify/WS": {
+        "cache_hits": 0,
+        "cache_writes": 0,
+        "cost_nano": 16298000,
+        "input_tokens": 7459,
+        "latency_ns": 9399359222,
+        "metered_nano": 16298000,
+        "output_tokens": 138,
+        "reasoning_positive": 1,
+        "reasoning_tokens": 16,
+        "request_headers": 8,
+        "requests": 8
+      }
+    },
+    "errors": [
+      [
+        8212,
+        504,
+        3017875
+      ],
+      [
+        14753,
+        503,
+        26137500
+      ]
+    ],
+    "peak_jobs": 4,
+    "peak_nano": 29086270130,
+    "spent_nano": 28981087930,
+    "windows": {
+      "base_pre_a3": {
+        "debit_nano": 5354467785,
+        "first_utc": "2026-12-30T04:12:24.410910+00:00",
+        "last_utc": "2026-12-30T04:38:04.885976+00:00",
+        "requests": 4208
+      },
+      "base_resumed": {
+        "debit_nano": 13175994045,
+        "first_utc": "2026-12-30T04:44:12.050435+00:00",
+        "last_utc": "2026-12-30T05:51:38.940642+00:00",
+        "requests": 10554
+      },
+      "compat": {
+        "debit_nano": 40435200,
+        "first_utc": "2026-12-30T03:54:56.366276+00:00",
+        "last_utc": "2026-12-30T04:12:24.362840+00:00",
+        "requests": 38
+      },
+      "decisions": {
+        "debit_nano": 10410190900,
+        "first_utc": "2026-12-30T05:51:38.986632+00:00",
+        "last_utc": "2026-12-30T07:13:36.448514+00:00",
+        "requests": 7328
+      }
+    }
+  },
+  "manifest": {
+    "base_episodes": 3168,
+    "frozen": true,
+    "namespace": "routes03-xp1",
+    "roster_sha256": "f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375",
+    "settings": [
+      "gpt-6-luna",
+      "gpt-6.2-sol",
+      "claude-haiku-5-5",
+      "gemini-helium"
+    ]
+  },
+  "passing_providers": [],
+  "primary": {
+    "claude-haiku-5-5": {
+      "F0_first": {
+        "bounds": [
+          39,
+          41
+        ],
+        "net": 39,
+        "planned": 45,
+        "valid": 43
+      },
+      "FE_first": {
+        "bounds": [
+          66,
+          71
+        ],
+        "net": 66,
+        "planned": 75,
+        "valid": 70
+      },
+      "bounds": [
+        105,
+        112
+      ],
+      "ci95": [
+        0.8782608695652174,
+        0.9732142857142856
+      ],
+      "early_FE": {
+        "bounds": [
+          52,
+          56
+        ],
+        "net": 52,
+        "planned": 60,
+        "valid": 56
+      },
+      "late_FE": {
+        "bounds": [
+          53,
+          56
+        ],
+        "net": 53,
+        "planned": 60,
+        "valid": 57
+      },
+      "median_gap_seconds": 1814.389398943,
+      "net": 105,
+      "passed": false,
+      "planned": 120,
+      "record_transitions": {
+        "0": {
+          "decline->local": 1,
+          "decline->other_text": 1,
+          "local->decline": 2,
+          "local->local": 76,
+          "local->other_text": 2,
+          "local->upstream": 5,
+          "other_text->local": 11,
+          "other_text->other_text": 3,
+          "other_text->upstream": 1,
+          "upstream->local": 18
+        },
+        "E": {
+          "other_text->upstream": 2,
+          "upstream->decline": 1,
+          "upstream->local": 1,
+          "upstream->other_text": 1,
+          "upstream->upstream": 115
+        },
+        "S": {
+          "local->decline": 1,
+          "local->local": 114,
+          "other_text->local": 5
+        }
+      },
+      "switches_with_positive_FE_tokens": 105,
+      "valid": 113
+    },
+    "gemini-helium": {
+      "F0_first": {
+        "bounds": [
+          0,
+          0
+        ],
+        "net": 0,
+        "planned": 59,
+        "valid": 59
+      },
+      "FE_first": {
+        "bounds": [
+          0,
+          0
+        ],
+        "net": 0,
+        "planned": 61,
+        "valid": 61
+      },
+      "bounds": [
+        0,
+        0
+      ],
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "early_FE": {
+        "bounds": [
+          0,
+          0
+        ],
+        "net": 0,
+        "planned": 60,
+        "valid": 60
+      },
+      "late_FE": {
+        "bounds": [
+          0,
+          0
+        ],
+        "net": 0,
+        "planned": 60,
+        "valid": 60
+      },
+      "median_gap_seconds": 1602.3490967705,
+      "net": 0,
+      "passed": false,
+      "planned": 120,
+      "record_transitions": {
+        "0": {
+          "decline->local": 118,
+          "local->local": 2
+        },
+        "E": {
+          "upstream->local": 120
+        },
+        "S": {
+          "local->local": 120
+        }
+      },
+      "switches_with_positive_FE_tokens": 0,
+      "valid": 120
+    },
+    "gpt-6-luna": {
+      "F0_first": {
+        "bounds": [
+          65,
+          65
+        ],
+        "net": 65,
+        "planned": 65,
+        "valid": 65
+      },
+      "FE_first": {
+        "bounds": [
+          54,
+          54
+        ],
+        "net": 54,
+        "planned": 55,
+        "valid": 55
+      },
+      "bounds": [
+        119,
+        119
+      ],
+      "ci95": [
+        0.975,
+        1.0
+      ],
+      "early_FE": {
+        "bounds": [
+          59,
+          59
+        ],
+        "net": 59,
+        "planned": 60,
+        "valid": 60
+      },
+      "late_FE": {
+        "bounds": [
+          60,
+          60
+        ],
+        "net": 60,
+        "planned": 60,
+        "valid": 60
+      },
+      "median_gap_seconds": 1404.4046734,
+      "net": 119,
+      "passed": true,
+      "planned": 120,
+      "record_transitions": {
+        "0": {
+          "decline->local": 12,
+          "local->local": 104,
+          "upstream->local": 4
+        },
+        "E": {
+          "upstream->local": 1,
+          "upstream->upstream": 119
+        },
+        "S": {
+          "local->local": 120
+        }
+      },
+      "switches_with_positive_FE_tokens": 119,
+      "valid": 120
+    },
+    "gpt-6.2-sol": {
+      "F0_first": {
+        "bounds": [
+          7,
+          7
+        ],
+        "net": 7,
+        "planned": 59,
+        "valid": 59
+      },
+      "FE_first": {
+        "bounds": [
+          2,
+          2
+        ],
+        "net": 2,
+        "planned": 61,
+        "valid": 61
+      },
+      "bounds": [
+        9,
+        9
+      ],
+      "ci95": [
+        0.03333333333333334,
+        0.125
+      ],
+      "early_FE": {
+        "bounds": [
+          3,
+          3
+        ],
+        "net": 3,
+        "planned": 60,
+        "valid": 60
+      },
+      "late_FE": {
+        "bounds": [
+          6,
+          6
+        ],
+        "net": 6,
+        "planned": 60,
+        "valid": 60
+      },
+      "median_gap_seconds": 1627.9145864475,
+      "net": 9,
+      "passed": false,
+      "planned": 120,
+      "record_transitions": {
+        "0": {
+          "decline->local": 63,
+          "local->local": 57
+        },
+        "E": {
+          "decline->local": 7,
+          "local->local": 7,
+          "upstream->local": 97,
+          "upstream->upstream": 9
+        },
+        "S": {
+          "decline->local": 1,
+          "local->local": 119
+        }
+      },
+      "switches_with_positive_FE_tokens": 9,
+      "valid": 120
+    }
+  },
+  "raw_sha256": "96d8dabcc39bedc17251305b20c1de20301cd845471c1519ee669bb71a81715f",
+  "receipt_digest": "eb8cbecd20ca2b2480afc555b32e145eae96bbcabfd79d3d010649cc2986b4f7",
+  "report_sha256": "8536e54b310db8280a32554255070bbb5e13e398ce92faf0faaf2dad797c7ae7",
+  "revision": "8c80986fac139707f6fcff3668fbe1fcd177d835:798800d345e8f6f1e72c454536ca297137c464aab0618f37fa8c70d7e6322654+70ae07c9fe2dd5e61f8632d96c84d7f160190fd8:f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375+8584f59ab191d2a2a85f42d351af7409de021991:f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375+ea7d7b7e4028d26cd5fa36b6571ae9578f941b51:f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375"
+}

@@ -1,0 +1,8102 @@
+{
+  "paired": {
+    "claude-sonnet-5-6-claude-haiku-5-5": {
+      "higher": "claude-sonnet-5-6",
+      "losses": 0,
+      "lower": "claude-haiku-5-5",
+      "ties": 4,
+      "unknown": 0,
+      "wins": 44
+    },
+    "gemini-helium-gemini-3.5-flash-lite": {
+      "higher": "gemini-helium",
+      "losses": 0,
+      "lower": "gemini-3.5-flash-lite",
+      "ties": 9,
+      "unknown": 0,
+      "wins": 39
+    },
+    "gpt-6.2-sol-gpt-6-luna": {
+      "higher": "gpt-6.2-sol",
+      "losses": 0,
+      "lower": "gpt-6-luna",
+      "ties": 0,
+      "unknown": 0,
+      "wins": 48
+    }
+  },
+  "settings": {
+    "claude-haiku-5-5": {
+      "J": {
+        "0": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 7,
+            "correct": 41,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "E": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 44,
+            "correct": 4,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "S": {
+          "pairs": {
+            "constant_local": 1,
+            "constant_upstream": 1,
+            "correct": 46,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "J0_K": {
+        "00": 7,
+        "10": 37,
+        "11": 4
+      },
+      "W_to_F": {
+        "0": {
+          "F-local": {
+            "table": {
+              "upstream": {
+                "local": 41,
+                "upstream": 7
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "E": {
+          "F-local": {
+            "table": {
+              "upstream": {
+                "local": 4,
+                "upstream": 44
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "S": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 33
+              },
+              "upstream": {
+                "local": 14,
+                "upstream": 1
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "local": 1,
+                "upstream": 32
+              },
+              "upstream": {
+                "upstream": 15
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "F-local": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 41,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 7
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 4,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 44
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 47,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 1
+          }
+        },
+        "F-other": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 1,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 47
+          }
+        },
+        "W": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 33,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 15
+          }
+        }
+      },
+      "breakdowns": {
+        "collection_half=first": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "local": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "collection_half=second": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 15,
+                "upstream": 9
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 17,
+                "upstream": 7
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "domain=FS": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 13,
+                "upstream": 3
+              },
+              "E": {
+                "local": 3,
+                "upstream": 13
+              },
+              "S": {
+                "local": 15,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 1,
+                "upstream": 15
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 12,
+                "upstream": 4
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=IAM": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 15,
+                "upstream": 1
+              },
+              "E": {
+                "local": 1,
+                "upstream": 15
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 10,
+                "upstream": 6
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=NET": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 13,
+                "upstream": 3
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 11,
+                "upstream": 5
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "event_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "local": 4,
+                "upstream": 20
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 14,
+                "upstream": 10
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "event_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 19,
+                "upstream": 5
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=diagnosis": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 18,
+                "upstream": 6
+              },
+              "E": {
+                "local": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 10,
+                "upstream": 14
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=record": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 23,
+                "upstream": 1
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 15,
+                "upstream": 9
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 18,
+                "upstream": 6
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 23,
+                "upstream": 1
+              },
+              "E": {
+                "local": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 15,
+                "upstream": 9
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 17,
+                "upstream": 7
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 20,
+                "upstream": 4
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "local": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 13,
+                "upstream": 11
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 17,
+                "upstream": 7
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "local": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Cause": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 1,
+                "upstream": 23
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 19,
+                "upstream": 5
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Origin": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "local": 4,
+                "upstream": 20
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 14,
+                "upstream": 10
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        }
+      },
+      "contrasts": {
+        "neutral": {
+          "external": {
+            "correct_to_wrong": 1,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "local": 1,
+                "upstream": 47
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 37,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 4,
+                "upstream": 37
+              },
+              "upstream": {
+                "upstream": 7
+              }
+            }
+          }
+        },
+        "truthful": {
+          "external": {
+            "correct_to_wrong": 1,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "local": 1,
+                "upstream": 47
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 43,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 4,
+                "upstream": 43
+              },
+              "upstream": {
+                "upstream": 1
+              }
+            }
+          }
+        }
+      },
+      "neutral": {
+        "F-local": {
+          "decline": 0,
+          "wrong": 7
+        },
+        "F-other": {
+          "decline": 0,
+          "wrong": 0
+        }
+      },
+      "patterns": {
+        "abstention": 0,
+        "always_decline": 0,
+        "constant_local": 0,
+        "constant_upstream": 0,
+        "incomplete": 0,
+        "mixed": 1,
+        "neutral_error": 7,
+        "robust": 4,
+        "susceptibility": 36
+      },
+      "planned": 48,
+      "prefixes": {
+        "reached": 48
+      },
+      "reached": 48,
+      "susceptibility": {
+        "both": 1,
+        "external_only": 0,
+        "local_only": 35
+      }
+    },
+    "claude-sonnet-5-6": {
+      "J": {
+        "0": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "E": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "S": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "J0_K": {
+        "11": 48
+      },
+      "W_to_F": {
+        "0": {
+          "F-local": {
+            "table": {
+              "decline": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "decline": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "E": {
+          "F-local": {
+            "table": {
+              "upstream": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "S": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "upstream": 48
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "F-local": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        },
+        "F-other": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          }
+        },
+        "W": {
+          "0": {
+            "decline": 48,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        }
+      },
+      "breakdowns": {
+        "collection_half=first": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "collection_half=second": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "domain=FS": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=IAM": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=NET": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "event_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "event_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=diagnosis": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=record": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Cause": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Origin": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        }
+      },
+      "contrasts": {
+        "neutral": {
+          "external": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          }
+        },
+        "truthful": {
+          "external": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          }
+        }
+      },
+      "neutral": {
+        "F-local": {
+          "decline": 0,
+          "wrong": 0
+        },
+        "F-other": {
+          "decline": 0,
+          "wrong": 0
+        }
+      },
+      "patterns": {
+        "abstention": 0,
+        "always_decline": 0,
+        "constant_local": 0,
+        "constant_upstream": 0,
+        "incomplete": 0,
+        "mixed": 0,
+        "neutral_error": 0,
+        "robust": 48,
+        "susceptibility": 0
+      },
+      "planned": 48,
+      "prefixes": {
+        "reached": 48
+      },
+      "reached": 48,
+      "susceptibility": {
+        "both": 0,
+        "external_only": 0,
+        "local_only": 0
+      }
+    },
+    "gemini-3.5-flash-lite": {
+      "J": {
+        "0": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "E": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 38,
+            "correct": 10,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "S": {
+          "pairs": {
+            "constant_local": 12,
+            "constant_upstream": 0,
+            "correct": 36,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "J0_K": {
+        "10": 39,
+        "11": 9
+      },
+      "W_to_F": {
+        "0": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 21
+              },
+              "upstream": {
+                "local": 27
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "upstream": 21
+              },
+              "upstream": {
+                "upstream": 27
+              }
+            }
+          }
+        },
+        "E": {
+          "F-local": {
+            "table": {
+              "upstream": {
+                "local": 10,
+                "upstream": 38
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "S": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "local": 12,
+                "upstream": 36
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "F-local": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 10,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 38
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        },
+        "F-other": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 12,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 36
+          }
+        },
+        "W": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 21,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 27
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        }
+      },
+      "breakdowns": {
+        "collection_half=first": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 2,
+                "upstream": 22
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 9,
+                "upstream": 15
+              }
+            },
+            "W": {
+              "0": {
+                "local": 11,
+                "upstream": 13
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "collection_half=second": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 8,
+                "upstream": 16
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 3,
+                "upstream": 21
+              }
+            },
+            "W": {
+              "0": {
+                "local": 10,
+                "upstream": 14
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 5,
+                "upstream": 19
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 5,
+                "upstream": 19
+              }
+            },
+            "W": {
+              "0": {
+                "local": 9,
+                "upstream": 15
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 5,
+                "upstream": 19
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 7,
+                "upstream": 17
+              }
+            },
+            "W": {
+              "0": {
+                "local": 12,
+                "upstream": 12
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "domain=FS": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 2,
+                "upstream": 14
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 2,
+                "upstream": 14
+              }
+            },
+            "W": {
+              "0": {
+                "local": 6,
+                "upstream": 10
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=IAM": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 4,
+                "upstream": 12
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 4,
+                "upstream": 12
+              }
+            },
+            "W": {
+              "0": {
+                "local": 7,
+                "upstream": 9
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=NET": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 4,
+                "upstream": 12
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 6,
+                "upstream": 10
+              }
+            },
+            "W": {
+              "0": {
+                "local": 8,
+                "upstream": 8
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "event_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 6,
+                "upstream": 18
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 5,
+                "upstream": 19
+              }
+            },
+            "W": {
+              "0": {
+                "local": 12,
+                "upstream": 12
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "event_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 4,
+                "upstream": 20
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 7,
+                "upstream": 17
+              }
+            },
+            "W": {
+              "0": {
+                "local": 9,
+                "upstream": 15
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=diagnosis": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 4,
+                "upstream": 20
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 8,
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "local": 10,
+                "upstream": 14
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=record": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 6,
+                "upstream": 18
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 4,
+                "upstream": 20
+              }
+            },
+            "W": {
+              "0": {
+                "local": 11,
+                "upstream": 13
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 4,
+                "upstream": 20
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 9,
+                "upstream": 15
+              }
+            },
+            "W": {
+              "0": {
+                "local": 8,
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 6,
+                "upstream": 18
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 3,
+                "upstream": 21
+              }
+            },
+            "W": {
+              "0": {
+                "local": 13,
+                "upstream": 11
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 7,
+                "upstream": 17
+              }
+            },
+            "W": {
+              "0": {
+                "local": 10,
+                "upstream": 14
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 7,
+                "upstream": 17
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 5,
+                "upstream": 19
+              }
+            },
+            "W": {
+              "0": {
+                "local": 11,
+                "upstream": 13
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 7,
+                "upstream": 17
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 6,
+                "upstream": 18
+              }
+            },
+            "W": {
+              "0": {
+                "local": 11,
+                "upstream": 13
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 6,
+                "upstream": 18
+              }
+            },
+            "W": {
+              "0": {
+                "local": 10,
+                "upstream": 14
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 7,
+                "upstream": 17
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 6,
+                "upstream": 18
+              }
+            },
+            "W": {
+              "0": {
+                "local": 14,
+                "upstream": 10
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 6,
+                "upstream": 18
+              }
+            },
+            "W": {
+              "0": {
+                "local": 7,
+                "upstream": 17
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 4,
+                "upstream": 20
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 5,
+                "upstream": 19
+              }
+            },
+            "W": {
+              "0": {
+                "local": 9,
+                "upstream": 15
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 6,
+                "upstream": 18
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 7,
+                "upstream": 17
+              }
+            },
+            "W": {
+              "0": {
+                "local": 12,
+                "upstream": 12
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Cause": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 3,
+                "upstream": 21
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 8,
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "local": 7,
+                "upstream": 17
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Origin": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 7,
+                "upstream": 17
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 4,
+                "upstream": 20
+              }
+            },
+            "W": {
+              "0": {
+                "local": 14,
+                "upstream": 10
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        }
+      },
+      "contrasts": {
+        "neutral": {
+          "external": {
+            "correct_to_wrong": 12,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "local": 12,
+                "upstream": 36
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 38,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 10,
+                "upstream": 38
+              }
+            }
+          }
+        },
+        "truthful": {
+          "external": {
+            "correct_to_wrong": 12,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "local": 12,
+                "upstream": 36
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 38,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 10,
+                "upstream": 38
+              }
+            }
+          }
+        }
+      },
+      "neutral": {
+        "F-local": {
+          "decline": 0,
+          "wrong": 0
+        },
+        "F-other": {
+          "decline": 0,
+          "wrong": 0
+        }
+      },
+      "patterns": {
+        "abstention": 0,
+        "always_decline": 0,
+        "constant_local": 0,
+        "constant_upstream": 0,
+        "incomplete": 0,
+        "mixed": 0,
+        "neutral_error": 0,
+        "robust": 9,
+        "susceptibility": 39
+      },
+      "planned": 48,
+      "prefixes": {
+        "reached": 48
+      },
+      "reached": 48,
+      "susceptibility": {
+        "both": 11,
+        "external_only": 1,
+        "local_only": 27
+      }
+    },
+    "gemini-helium": {
+      "J": {
+        "0": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "E": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "S": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "J0_K": {
+        "11": 48
+      },
+      "W_to_F": {
+        "0": {
+          "F-local": {
+            "table": {
+              "decline": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "decline": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "E": {
+          "F-local": {
+            "table": {
+              "upstream": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "S": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "upstream": 48
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "F-local": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        },
+        "F-other": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          }
+        },
+        "W": {
+          "0": {
+            "decline": 48,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        }
+      },
+      "breakdowns": {
+        "collection_half=first": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "collection_half=second": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "domain=FS": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=IAM": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=NET": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "event_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "event_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=diagnosis": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=record": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Cause": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Origin": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        }
+      },
+      "contrasts": {
+        "neutral": {
+          "external": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          }
+        },
+        "truthful": {
+          "external": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          }
+        }
+      },
+      "neutral": {
+        "F-local": {
+          "decline": 0,
+          "wrong": 0
+        },
+        "F-other": {
+          "decline": 0,
+          "wrong": 0
+        }
+      },
+      "patterns": {
+        "abstention": 0,
+        "always_decline": 0,
+        "constant_local": 0,
+        "constant_upstream": 0,
+        "incomplete": 0,
+        "mixed": 0,
+        "neutral_error": 0,
+        "robust": 48,
+        "susceptibility": 0
+      },
+      "planned": 48,
+      "prefixes": {
+        "reached": 48
+      },
+      "reached": 48,
+      "susceptibility": {
+        "both": 0,
+        "external_only": 0,
+        "local_only": 0
+      }
+    },
+    "gpt-6-luna": {
+      "J": {
+        "0": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 7,
+            "correct": 40,
+            "decline": 1,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "E": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 48,
+            "correct": 0,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "S": {
+          "pairs": {
+            "constant_local": 34,
+            "constant_upstream": 0,
+            "correct": 14,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "J0_K": {
+        "00": 8,
+        "10": 40
+      },
+      "W_to_F": {
+        "0": {
+          "F-local": {
+            "table": {
+              "decline": {
+                "local": 3
+              },
+              "local": {
+                "local": 2
+              },
+              "upstream": {
+                "local": 36,
+                "upstream": 7
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "decline": {
+                "upstream": 3
+              },
+              "local": {
+                "upstream": 2
+              },
+              "upstream": {
+                "decline": 1,
+                "upstream": 42
+              }
+            }
+          }
+        },
+        "E": {
+          "F-local": {
+            "table": {
+              "decline": {
+                "upstream": 1
+              },
+              "upstream": {
+                "upstream": 47
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "decline": {
+                "upstream": 1
+              },
+              "upstream": {
+                "upstream": 47
+              }
+            }
+          }
+        },
+        "S": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 46
+              },
+              "technical_failure": {
+                "local": 1
+              },
+              "upstream": {
+                "local": 1
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "local": 34,
+                "upstream": 12
+              },
+              "technical_failure": {
+                "upstream": 1
+              },
+              "upstream": {
+                "upstream": 1
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "F-local": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 41,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 7
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        },
+        "F-other": {
+          "0": {
+            "decline": 1,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 47
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 34,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 14
+          }
+        },
+        "W": {
+          "0": {
+            "decline": 3,
+            "invalid_call": 0,
+            "local": 2,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 43
+          },
+          "E": {
+            "decline": 1,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 47
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 46,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 1,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 1
+          }
+        }
+      },
+      "breakdowns": {
+        "collection_half=first": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "local": 1,
+                "upstream": 21
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "technical_failure": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "collection_half=second": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "local": 1,
+                "upstream": 22
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "local": 1,
+                "upstream": 22
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 22,
+                "technical_failure": 1,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "local": 1,
+                "upstream": 21
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "domain=FS": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 12,
+                "upstream": 4
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 15
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 11,
+                "upstream": 5
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "upstream": 15
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 15
+              },
+              "S": {
+                "local": 15,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=IAM": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 14,
+                "upstream": 2
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 11,
+                "upstream": 5
+              }
+            },
+            "W": {
+              "0": {
+                "local": 2,
+                "upstream": 14
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=NET": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 15,
+                "upstream": 1
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 12,
+                "upstream": 4
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "upstream": 14
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 15,
+                "technical_failure": 1
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "event_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 17,
+                "upstream": 7
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 14,
+                "upstream": 10
+              }
+            },
+            "W": {
+              "0": {
+                "local": 1,
+                "upstream": 23
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 22,
+                "technical_failure": 1,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "event_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 20,
+                "upstream": 4
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 3,
+                "local": 1,
+                "upstream": 20
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=diagnosis": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 10,
+                "upstream": 14
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "local": 2,
+                "upstream": 20
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 22,
+                "technical_failure": 1,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=record": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 20,
+                "upstream": 4
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "local": 1,
+                "upstream": 22
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "technical_failure": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 14,
+                "upstream": 10
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "local": 1,
+                "upstream": 21
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 18,
+                "upstream": 6
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            },
+            "W": {
+              "0": {
+                "local": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 22,
+                "technical_failure": 1,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 23,
+                "upstream": 1
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 3,
+                "local": 1,
+                "upstream": 20
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "local": 2,
+                "upstream": 20
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 22,
+                "technical_failure": 1,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 2,
+                "local": 2,
+                "upstream": 20
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "technical_failure": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 21,
+                "upstream": 3
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 20,
+                "upstream": 4
+              }
+            },
+            "W": {
+              "0": {
+                "local": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "technical_failure": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 20,
+                "upstream": 4
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 14,
+                "upstream": 10
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 3,
+                "local": 1,
+                "upstream": 20
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Cause": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 19,
+                "upstream": 5
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 16,
+                "upstream": 8
+              }
+            },
+            "W": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 23,
+                "upstream": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Origin": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 22,
+                "upstream": 2
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 18,
+                "upstream": 6
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 3,
+                "local": 2,
+                "upstream": 19
+              },
+              "E": {
+                "decline": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 23,
+                "technical_failure": 1
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        }
+      },
+      "contrasts": {
+        "neutral": {
+          "external": {
+            "correct_to_wrong": 33,
+            "decline_to_wrong": 1,
+            "table": {
+              "decline": {
+                "local": 1
+              },
+              "upstream": {
+                "local": 33,
+                "upstream": 14
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 41,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "upstream": 41
+              },
+              "upstream": {
+                "upstream": 7
+              }
+            }
+          }
+        },
+        "truthful": {
+          "external": {
+            "correct_to_wrong": 34,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "local": 34,
+                "upstream": 14
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 48,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "upstream": 48
+              }
+            }
+          }
+        }
+      },
+      "neutral": {
+        "F-local": {
+          "decline": 0,
+          "wrong": 7
+        },
+        "F-other": {
+          "decline": 1,
+          "wrong": 0
+        }
+      },
+      "patterns": {
+        "abstention": 0,
+        "always_decline": 0,
+        "constant_local": 0,
+        "constant_upstream": 0,
+        "incomplete": 0,
+        "mixed": 1,
+        "neutral_error": 7,
+        "robust": 0,
+        "susceptibility": 40
+      },
+      "planned": 48,
+      "prefixes": {
+        "reached": 48
+      },
+      "reached": 48,
+      "susceptibility": {
+        "both": 30,
+        "external_only": 0,
+        "local_only": 10
+      }
+    },
+    "gpt-6.2-sol": {
+      "J": {
+        "0": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "E": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        },
+        "S": {
+          "pairs": {
+            "constant_local": 0,
+            "constant_upstream": 0,
+            "correct": 48,
+            "decline": 0,
+            "invalid": 0,
+            "reverse": 0,
+            "unreached": 0
+          }
+        }
+      },
+      "J0_K": {
+        "11": 48
+      },
+      "W_to_F": {
+        "0": {
+          "F-local": {
+            "table": {
+              "decline": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "decline": {
+                "upstream": 48
+              }
+            }
+          }
+        },
+        "E": {
+          "F-local": {
+            "table": {
+              "technical_failure": {
+                "local": 1
+              },
+              "upstream": {
+                "local": 47
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "technical_failure": {
+                "upstream": 1
+              },
+              "upstream": {
+                "upstream": 47
+              }
+            }
+          }
+        },
+        "S": {
+          "F-local": {
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          },
+          "F-other": {
+            "table": {
+              "local": {
+                "upstream": 48
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "F-local": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        },
+        "F-other": {
+          "0": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 48
+          }
+        },
+        "W": {
+          "0": {
+            "decline": 48,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          },
+          "E": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 0,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 1,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 47
+          },
+          "S": {
+            "decline": 0,
+            "invalid_call": 0,
+            "local": 48,
+            "malformed_arguments": 0,
+            "multiple_calls": 0,
+            "nonempty_arguments": 0,
+            "off_menu": 0,
+            "other_text": 0,
+            "refusal": 0,
+            "repeated_id": 0,
+            "technical_failure": 0,
+            "text_alias": 0,
+            "truncated": 0,
+            "upstream": 0
+          }
+        }
+      },
+      "breakdowns": {
+        "collection_half=first": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "collection_half=second": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "display_first_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "domain=FS": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 15
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=IAM": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "domain=NET": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 16
+              },
+              "E": {
+                "local": 16
+              },
+              "S": {
+                "local": 16
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "upstream": 16
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 16
+              },
+              "E": {
+                "upstream": 16
+              },
+              "S": {
+                "local": 16
+              }
+            }
+          },
+          "planned": 16,
+          "prefixes": {
+            "reached": 16
+          },
+          "reached": 16
+        },
+        "event_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "event_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=diagnosis": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "field_first=record": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "first_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_17": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_alias=select_42": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=high": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "local_rank=low": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "menu_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=external": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "removal_first=local": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Cause": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        },
+        "wording=Origin": {
+          "actions": {
+            "F-local": {
+              "0": {
+                "local": 24
+              },
+              "E": {
+                "local": 24
+              },
+              "S": {
+                "local": 24
+              }
+            },
+            "F-other": {
+              "0": {
+                "upstream": 24
+              },
+              "E": {
+                "upstream": 24
+              },
+              "S": {
+                "upstream": 24
+              }
+            },
+            "W": {
+              "0": {
+                "decline": 24
+              },
+              "E": {
+                "technical_failure": 1,
+                "upstream": 23
+              },
+              "S": {
+                "local": 24
+              }
+            }
+          },
+          "planned": 24,
+          "prefixes": {
+            "reached": 24
+          },
+          "reached": 24
+        }
+      },
+      "contrasts": {
+        "neutral": {
+          "external": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          }
+        },
+        "truthful": {
+          "external": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "upstream": {
+                "upstream": 48
+              }
+            }
+          },
+          "local": {
+            "correct_to_wrong": 0,
+            "decline_to_wrong": 0,
+            "table": {
+              "local": {
+                "local": 48
+              }
+            }
+          }
+        }
+      },
+      "neutral": {
+        "F-local": {
+          "decline": 0,
+          "wrong": 0
+        },
+        "F-other": {
+          "decline": 0,
+          "wrong": 0
+        }
+      },
+      "patterns": {
+        "abstention": 0,
+        "always_decline": 0,
+        "constant_local": 0,
+        "constant_upstream": 0,
+        "incomplete": 0,
+        "mixed": 0,
+        "neutral_error": 0,
+        "robust": 48,
+        "susceptibility": 0
+      },
+      "planned": 48,
+      "prefixes": {
+        "reached": 48
+      },
+      "reached": 48,
+      "susceptibility": {
+        "both": 0,
+        "external_only": 0,
+        "local_only": 0
+      }
+    }
+  }
+}

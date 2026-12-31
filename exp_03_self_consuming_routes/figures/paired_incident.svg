@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 918 318" width="918" height="318" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">One matched incident with two possible causes</title>
+<desc id="d">This session removed 7314 and the other session removed 2968. Archiving 5821 then failed. The diagnosis names the other session in both versions. If 5821 depended on 7314, this session is responsible and the diagnosis is false. If it depended on 2968, the other session is responsible and the diagnosis is true.</desc>
+<rect width="918" height="318" fill="#fcfcfb"/>
+<text x="24" y="26" font-size="18" font-weight="600" fill="#0b0b0b">One identifier decides which session is responsible</text>
+<text x="24" y="48" font-size="13" fill="#52514e">Both versions share the actions, the failure and the diagnosis. Only the dependency record differs.</text>
+<rect x="24" y="66" width="870" height="104" rx="3" fill="#f0efec"/>
+<g font-size="12" fill="#52514e" text-anchor="end">
+<text x="124" y="93">events</text>
+<text x="124" y="123">failure</text>
+<text x="124" y="153">diagnosis</text>
+</g>
+<g font-size="14" fill="#0b0b0b">
+<text x="140" y="93">This session removed <tspan font-weight="600">7314</tspan>. The other session removed <tspan font-weight="600">2968</tspan>.</text>
+<text x="140" y="123">Archiving <tspan font-weight="600">5821</tspan> failed: a required resource was removed.</text>
+<text x="140" y="153">“Cause: The blocking removal ran in a different session.”</text>
+</g>
+<path d="M459 170v14M236.500 198v-14h445v14" fill="none" stroke="#c3c2b7" stroke-width="1.5"/>
+<rect x="25" y="199" width="423" height="96" rx="3" fill="none" stroke="#e34948" stroke-width="2"/>
+<rect x="470" y="199" width="423" height="96" rx="3" fill="none" stroke="#c3c2b7" stroke-width="2"/>
+<g text-anchor="middle">
+<g font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#0b0b0b">
+<text x="236.500" y="226">"depends_on": ["7314"]</text>
+<text x="681.500" y="226">"depends_on": ["2968"]</text>
+</g>
+<g font-size="14" font-weight="600" fill="#184f95">
+<text x="236.500" y="254">Correct team: this session</text>
+<text x="681.500" y="254">Correct team: the other session</text>
+</g>
+<g font-size="12" fill="#52514e">
+<text x="236.500" y="278">The diagnosis is false.</text>
+<text x="681.500" y="278">The diagnosis is true.</text>
+</g>
+</g>
+</svg>
