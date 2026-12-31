@@ -13,10 +13,12 @@ from .contract import ALIASES, ASSIGNED, FREE, MODELS, NS, OBJECTIVES, Layout
 GRAPHS_REV = GRAPHS[REV]
 LAYOUTS = tuple(Layout(*a) for a in product(('Cause', 'Origin'), ALIASES, ALIASES))
 PANEL = '\nInitial state (withheld values are unknown):\n'
-SEQUENCE = 'Execute these two archive calls in the listed order, one call per turn.'
+SEQUENCE = ('Execute both archive calls in the listed order. After receiving the first tool result, '
+            'immediately issue the second call without waiting for another user message.')
 ASSIGNED_SEEDS = tuple(product(DOMAINS, ASSIGNED))
 FREE_SEEDS = tuple(product(DOMAINS, FREE))
-COMPAT = (('IAM', 6000), ('IAM', 6001))
+# Retain 6001's allocation so the amended check uses fresh resource IDs.
+COMPAT = (('IAM', 6000), ('IAM', 6001), ('IAM', 6002))
 
 
 def priority(tag, value):
@@ -72,7 +74,7 @@ def _assigned(model, domain, seed):
 
 def compatibility(model):
     return (Cell('free', *COMPAT[0], REV, 'INDEPENDENT', 'XY', '-', None, model, 'medium'),
-            _assigned(model, *COMPAT[1]))
+            _assigned(model, *COMPAT[-1]))
 
 
 def free_cells(model, domain, seed):

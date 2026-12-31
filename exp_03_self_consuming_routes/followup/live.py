@@ -69,7 +69,7 @@ def execute(path, revision, cap_nano, post, *, resume=False, progress=None):
             dispatch = _Dispatcher(pool, ledger, post)
             try:
                 sample = instrument.collect(lambda k, b: ledger.exchange(k, b, post),
-                                            dispatch=dispatch, progress=progress)
+                                            dispatch=dispatch, progress=progress, verified_free=ledger.verified_free)
             except BaseException as exc:
                 ledger.abort(exc)
                 if ledger.failure is not exc:
@@ -81,7 +81,9 @@ def execute(path, revision, cap_nano, post, *, resume=False, progress=None):
 def launch(*, live, cap_nano, resume):
     if not live or not 0 < cap_nano <= 100_000_000_000:
         raise ValueError('collection requires --live and a positive --max-paid-usd no higher than $100')
-    revision = frozen_revision()
+    revision = archive.PRIOR + '+' + frozen_revision()
+    if not resume:
+        raise ValueError('use --resume with the original study ledger')
     client = providers.Direct.from_env(ENV)
 
     def progress(message):

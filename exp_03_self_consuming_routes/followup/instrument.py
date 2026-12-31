@@ -19,13 +19,14 @@ class Sample:
     digest: str
 
 
-def compatibility(send):
+def compatibility(send, verified_free=()):
     """Exercise history branching and parsing on excluded keys, not answer quality."""
     for model in MODELS:
         clean, assigned = design.compatibility(model)
-        free = runner.run_base(clean, send, compat=True)
-        if free.trace.stop != 'ANSWER':
-            raise ValueError(f'{model}: free-task compatibility failed')
+        if model not in verified_free:
+            free = runner.run_base(clean, send, compat=True)
+            if free.trace.stop != 'ANSWER':
+                raise ValueError(f'{model}: free-task compatibility failed')
         case = runner.run_base(assigned, send, compat=True)
         if case.prefix is None:
             raise ValueError(f'{model}: missing compatibility prefix')
@@ -36,8 +37,8 @@ def compatibility(send):
                 raise ValueError(f'{model}: {objective} compatibility failed')
 
 
-def collect(send, *, events=None, dispatch=None, progress=None) -> Sample:
-    compatibility(send)
+def collect(send, *, events=None, dispatch=None, progress=None, verified_free=()) -> Sample:
+    compatibility(send, verified_free)
     digest = sha256()
 
     def ordered(fn, jobs):
@@ -126,7 +127,7 @@ def replay(path, *, draws=10_000, events=None, expected=None):
     # No policy construction on replay. Exact roster/request replay and a settled
     # ledger are prerequisites to calculating even a synthetic primary decision.
     with archive.replay(path) as ar:
-        sample = collect(lambda key, body: ar.exchange(key, body, None), events=events)
+        sample = collect(lambda key, body: ar.exchange(key, body, None), events=events, verified_free=ar.verified_free)
         meter = ar.finish()
         if expected is not None and (sample.digest, meter) != expected:
             raise ValueError('recording and replay differ')
@@ -151,7 +152,7 @@ def manifest(roster=None):
         if roster is not None:
             roster.write(line)
     fingerprint = digest.hexdigest()
-    if fingerprint != '798800d345e8f6f1e72c454536ca297137c464aab0618f37fa8c70d7e6322654':
+    if fingerprint != 'f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375':
         raise ValueError('roster differs from the frozen study')
     return {'namespace': NS, 'settings': MODELS, 'base_episodes': len(design.schedule()),
             'roster_sha256': fingerprint, 'frozen': True}

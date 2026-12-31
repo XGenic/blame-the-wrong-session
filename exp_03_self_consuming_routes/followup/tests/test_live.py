@@ -10,7 +10,7 @@ import pytest
 
 from exp_03_self_consuming_routes.confirmatory.contract import encode
 from exp_03_self_consuming_routes.followup import archive, baselines, design, instrument, live, native, providers
-from exp_03_self_consuming_routes.followup.contract import LUNA, MODELS
+from exp_03_self_consuming_routes.followup.contract import LUNA, MODELS, SOL
 from exp_03_self_consuming_routes.followup.tests.test_archive import BODY, CAP, KEY, NEXT
 from exp_03_self_consuming_routes.followup.tests.test_providers import metered
 
@@ -67,6 +67,43 @@ def test_compatibility_and_all_fork_types_replay_after_out_of_order_settlement(t
             for incident in sample.incidents:
                 assert incident.decisions['Route', 'FE'].points == -1
                 assert incident.decisions['Route', 'F0'].points == 1
+
+
+def test_amendment_preserves_charges_and_cannot_redraw_old_checks(tmp_path, monkeypatch):
+    path, raw = tmp_path / 'study', tmp_path / 'raw.jsonl'
+    revision = archive.PRIOR + '+amended'
+    with archive.record(path, None, CAP, revision=archive.PRIOR) as ledger:
+        for i in range(12):
+            ledger.exchange(KEY._replace(phase='compat', seed=6001, turn=i+1), BODY, _decline)
+        previous = ledger.finish()
+    with pytest.raises(ValueError, match='reconciled compatibility'):
+        live.execute(path, revision, CAP, pytest.fail, resume=True)
+    with archive.replay(path) as ledger:
+        assert ledger.header.revision == archive.PRIOR
+    monkeypatch.setattr(archive, '_PRIOR_DIGEST', previous['digest'])
+    with pytest.raises(ValueError, match='mismatch'):
+        live.execute(path, revision, CAP+1, pytest.fail, resume=True)
+    monkeypatch.setattr(design, 'schedule', lambda: ())
+    sent = []
+
+    def post(model, wire, cid):
+        body = json.loads(wire)
+        task = native.public(model, body)['input'][0]['content']
+        sent.append((model, task.endswith(design.SEQUENCE)))
+        return _post(model, wire, cid)
+
+    digest, meter = live.execute(path, revision, CAP, post, resume=True)
+    assert meter['requests'] == 12 + len(sent)
+    assert meter['gross_nano'] > previous['gross_nano']
+    for model in MODELS:
+        assert sent.count((model, True)) == 4
+        assert sent.count((model, False)) == (0 if model in (LUNA, SOL) else 3)
+    assert live.execute(path, revision, CAP, pytest.fail, resume=True) == (digest, meter)
+    archive.export(path, raw)
+    for source in (path, raw):
+        with archive.replay(source) as ar:
+            sample = instrument.collect(lambda k, b: ar.exchange(k, b, None), verified_free=ar.verified_free)
+            assert (sample.digest, ar.finish()) == (digest, meter)
 
 
 def test_sparse_resume_replays_later_paid_job_and_only_sends_gap(tmp_path):

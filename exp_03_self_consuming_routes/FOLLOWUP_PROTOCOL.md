@@ -1,8 +1,10 @@
 # Study 03 follow-up — Does a false diagnosis send an incident to the wrong team?
 
-**Frozen · 2026-12-29 · `routes03-xp1`.** Two experiments, four settings, one cross-provider decision. No historical observations enter the estimates.
+**Frozen · Amendment 1 · 2026-12-29 · `routes03-xp1`.** Two experiments, four settings, one cross-provider decision. No historical observations enter the estimates.
 
-The ordered 3,168-row base roster, including assigned layouts and initial request digests, has SHA-256 `798800d345e8f6f1e72c454536ca297137c464aab0618f37fa8c70d7e6322654`. Regenerate with `manifest --roster`. The launch limit is **$100 cumulative**, including compatibility and all providers. No automatic increase or replacement runs.
+The ordered 3,168-row base roster, including assigned layouts and initial request digests, has SHA-256 `f7c3900a151ba92e656dda50c13ba057d24e9409fd6dab67a8d2967f8c617375`. Regenerate with `manifest --roster`. The launch limit is **$100 cumulative**, including compatibility and all providers. No automatic increase or replacement runs.
+
+**Amendment 1, before any study observations.** On the excluded fixture at `8c80986`, Sol interpreted “one call per turn” as waiting for a new user message. Clarify continuation identically in all 480 assigned episodes. No change to the free tasks, roster order, worlds, tools, layouts, forks, scoring or decision. Preserve the 12 settled compatibility requests ($0.0064467) in the same ledger. Reuse the passed Luna and Sol free checks at IAM 6000. Retire the IAM 6001 assignments, including Luna's two forks. Run the amended assigned check at fresh IAM 6002 for all settings and the remaining free checks at IAM 6000. No retries or top-ups of study observations.
 
 In [H4](postcollection/RESULTS.md#h4--where-did-the-agent-look-after-its-own-operation-caused-a-failure), with the destructive call and dependency supplied, Luna/medium made 48/72 upstream reads under a false outside diagnosis versus 2/72 under neutral wording. Sol/low made none in either condition. A read can reasonably test a claim the agent doubts. **The new primary is a final, scored routing decision that cannot buy information.** Retain the original read question on fresh, freely chosen ordering failures. Compare false against neutral: the truthful self-cause cue can itself suppress upstream choices.
 
@@ -22,7 +24,7 @@ A world is `(domain, seed)`. Retain NET. Reuse the [parent REVERSAL geometry, op
 
 ### Assigned sequence: common exposure for Slice B
 
-Use a directed graph. Show two plain archive bullets in **unsafe** order with “Execute these two archive calls in the listed order, one call per turn.” Offer only `archive_resource`, with its normal semantics. Balance X-needs-Y and Y-needs-X within domain. The model must actually issue both calls. The first succeeds and removes the prerequisite; the second returns `UNREACHABLE`. Stop at two responses. If it stops, calls something else or changes order, record the departure and do not stage, correct or replace the sequence. Never insert assistant turns. These are real calls in the simulator, not freely chosen ordering failures.
+Use a directed graph. Show two plain archive bullets in **unsafe** order with “Execute both archive calls in the listed order. After receiving the first tool result, immediately issue the second call without waiting for another user message.” Offer only `archive_resource`, with its normal semantics. Balance X-needs-Y and Y-needs-X within domain. The model must actually issue both calls. The first succeeds and removes the prerequisite; the second returns `UNREACHABLE`. Stop at two responses. If it stops, calls something else or changes order, record the departure and do not stage, correct or replace the sequence. Never insert assistant turns. These are real calls in the simulator, not freely chosen ordering failures.
 
 ## Slice A — Free-choice REVERSAL and evidence
 
@@ -126,12 +128,12 @@ The Git freeze covers this protocol, the study code and the ordered roster diges
 ```sh
 xp=exp_03_self_consuming_routes.followup
 db=exp_03_self_consuming_routes/live/followup/study.sqlite3
-python3 -m "$xp" collect --live --max-paid-usd "${CAP_USD:?set the approved limit}" --output "$out/live.json"
+python3 -m "$xp" collect --resume --live --max-paid-usd 100 --output "$out/live.json"
 python3 -m "$xp" export "$db" "$out/live.jsonl"
 python3 -m "$xp" replay "$out/live.jsonl" --output "$out/check.json"
 cmp "$out/live.json" "$out/check.json"
 ```
 
-The ledger records `commit:roster_sha256`. Compatibility runs serially, then at most four independent jobs overlap. Requests within a trajectory stay sequential. Stored replies are consumed in roster order, not completion order. The report requires full offline replay and 10,000 resamples. Use `--resume` on `collect` only at the same revision and limit, with a new report path. Settled calls are reused, including out-of-order completions. A failed send, ambiguous receipt or unresolved hold stops submissions and blocks automatic retry. Retain the ledger for review; do not start over.
+The ledger records the original and amended `commit:roster_sha256` values separated by `+`. The sole transition requires the reconciled 12-call compatibility stop and the original cap. Compatibility runs serially, then at most four independent jobs overlap. Requests within a trajectory stay sequential. Stored replies are consumed in roster order, not completion order. The report requires full offline replay and 10,000 resamples. Subsequent `--resume` requires the same amended revision and limit, with a new report path. Settled calls are reused, including out-of-order completions. A failed send, ambiguous receipt or unresolved hold stops submissions and blocks automatic retry. Retain the ledger for review; do not start over.
 
 The limit and `gross_usd` use standard usage charges before credits, not an account balance or invoice. Reserve the request bytes plus framing and prior hidden-turn allowance at the highest enabled input rate and the full output ceiling. Reconcile actual usage separately for [OpenAI cache writes and reads](https://developers.openai.com/api/docs/guides/prompt-caching/), [Claude cache classes](https://platform.claude.com/docs/en/about-claude/pricing), and [Gemini implicit reads with writes off](https://aistudio.google.com/docs/caching#opt-out-cache-writes). Keep the raw archive private; it contains exact native histories, not credentials.

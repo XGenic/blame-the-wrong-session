@@ -5,6 +5,7 @@ from contextlib import closing, contextmanager
 from dataclasses import dataclass
 import fcntl
 from hashlib import sha256
+from itertools import islice
 import json
 import os
 from pathlib import Path
@@ -17,12 +18,19 @@ from ..confirmatory.contract import OUTPUT_CAP, encode
 from ..src.budget import _invalid_number, _unique
 from ..src.design import MAX_CALLS
 from . import native, providers
-from .contract import GEMINI, MODELS, NS, Key
+from .contract import GEMINI, LUNA, MODELS, NS, SOL, Key
+
+# Amendment 1: exact, previously reconciled compatibility-only stop. The
+# original receipts keep their original digest and revision, including on export.
+PRIOR = ('8c80986fac139707f6fcff3668fbe1fcd177d835:'
+         '798800d345e8f6f1e72c454536ca297137c464aab0618f37fa8c70d7e6322654')
+_PRIOR_COUNT = 12
+_PRIOR_DIGEST = 'e3423875201e8a15663affed01d5f8dd2e4fc3ba439420e4390fd29c2261aa66'
 
 # Disjoint serial compatibility prefix, then one range per job (including
 # decisions on prefixes up to six calls long). No dependency on completion time.
 _STRIDE = MAX_CALLS + 1
-_COMPAT_SLOTS = len(MODELS) * (_STRIDE + 4)
+_COMPAT_SLOTS = _PRIOR_COUNT + len(MODELS) * (_STRIDE + 4)
 
 
 @dataclass(frozen=True)
@@ -48,8 +56,13 @@ class Header:
         if self.held:
             raise RuntimeError('unresolved reservation; cannot retry')
 
-    def identity(self):
-        return NS, self.policy, self.cap_nano, self.revision
+    @property
+    def amended(self):
+        return self.live and self.revision.startswith(PRIOR + '+')
+
+    def identity(self, seq=None):
+        prior = seq is not None and seq <= _PRIOR_COUNT and self.amended
+        return NS, self.policy, self.cap_nano, PRIOR if prior else self.revision
 
 
 _FIELDS = ('seq', 'key', 'request', 'reserve', 'exposure', 'client_id', 'started_ns', 'status',
@@ -63,7 +76,7 @@ def _decode(raw):
 
 def _digest(header, row):
     seq, key, body, *meta, raw, charge = row
-    h = sha256(encode([header.identity(), seq, *meta, charge, len(key), len(body)]))
+    h = sha256(encode([header.identity(seq), seq, *meta, charge, len(key), len(body)]))
     for data in (key, body, raw):
         h.update(data)
     return h.hexdigest()
@@ -111,6 +124,8 @@ def _create(db, header):
 @contextmanager
 def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revision=None):
     header = Header(policy, cap_nano, revision)
+    if header.amended and not resume:
+        raise ValueError('amendment requires the original compatibility ledger')
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     if not resume:
         path.touch(mode=0o600, exist_ok=False)
@@ -120,7 +135,9 @@ def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revis
             _create(db, header)
         db.execute('PRAGMA synchronous=FULL' if header.live else 'PRAGMA synchronous=NORMAL')
         current = _header(db)
-        if current.identity() != header.identity():
+        transition = (resume and header.amended and current.revision == PRIOR
+                      and current.requests == _PRIOR_COUNT and current.cap_nano == cap_nano)
+        if not transition and current.identity() != header.identity():
             raise ValueError('policy, revision or spending cap mismatch')
         if resume:
             # Verify the entire sparse prefix before allowing any more reservations.
@@ -131,7 +148,15 @@ def record(path: Path, policy: str | None, cap_nano: int, *, resume=False, revis
                 spent += row[-2]
             if (n, spent) != (current.requests, current.spent):
                 raise ValueError('ledger accounting mismatch')
-        yield _Archive(current, db=db)
+        if transition:
+            current = Header(policy, cap_nano, revision, current.requests, current.spent)
+        ledger = _Archive(current, db=db)
+        if transition:
+            # Only advance the header after the original receipts have been
+            # matched to the stopped archive and individually repriced.
+            with db:
+                db.execute('UPDATE study SET revision=?', (revision,))
+        yield ledger
 
 
 def _json_rows(stream):
@@ -197,6 +222,30 @@ class _Archive:
         self._ids = set()
         self._hashes = {}
         self._inflight = 0
+        self.verified_free = ()
+        if header.amended:
+            self._carry_compatibility()
+
+    def _carry_compatibility(self):
+        # Run the normal read-only receipt path, never the transport. No
+        # superseded assignment is eligible for the amended compatibility gate.
+        db, rows = self._db, self._rows
+        old = list(islice(_rows(db) if db is not None else rows, _PRIOR_COUNT))
+        if len(old) != _PRIOR_COUNT:
+            raise ValueError('missing prior compatibility calls')
+        self._db, self._rows = None, iter(old)
+        for _, key, body, *_ in old:
+            self.exchange(Key(*_decode(key)), _decode(body), None)
+        self._db, self._rows = db, rows
+        if self._receipt_digest() != _PRIOR_DIGEST:
+            raise ValueError('not the reconciled compatibility stop')
+        self.verified_free = (LUNA, SOL)
+
+    def _receipt_digest(self):
+        digest = sha256()
+        for seq in sorted(self._hashes):
+            digest.update(bytes.fromhex(self._hashes[seq]))
+        return digest.hexdigest()
 
     def abort(self, exc=None):
         with self._condition:
@@ -340,11 +389,8 @@ class _Archive:
             model, phase = label.split('/')
             if phase != 'compat':
                 slices[model + ('/A' if phase == 'free' else '/B')].update(stats)
-        digest = sha256()
-        for seq in sorted(self._hashes):
-            digest.update(bytes.fromhex(self._hashes[seq]))
         money = (dict(gross_nano=self._spent, cap_nano=state.cap_nano) if state.live else
                  dict(paid_nano=0, simulated_nano=self._spent, simulated_cap_nano=state.cap_nano))
         return dict(requests=self._count, **money, held_nano=0, peak_exposure_nano=self._peak,
-                    digest=digest.hexdigest(), by_model_and_phase={k: summarize(v) for k, v in self._stats.items()},
+                    digest=self._receipt_digest(), by_model_and_phase={k: summarize(v) for k, v in self._stats.items()},
                     by_model_and_slice={k: summarize(v) for k, v in slices.items()})
